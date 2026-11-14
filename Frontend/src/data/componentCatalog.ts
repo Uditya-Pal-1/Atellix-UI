@@ -1,7 +1,6 @@
 export const components = [
   { id: 'theme', name: 'Theme switch', category: 'Foundation', summary: 'Switch between dark and light appearances.' },
   { id: 'tasks', name: 'Task list', category: 'Productivity', summary: 'Add tasks and mark work complete.' },
-  { id: 'clock', name: 'Digital clock', category: 'Utilities', summary: 'A live clock with date and seconds.' },
   { id: 'palette', name: 'Color controls', category: 'Foundation', summary: 'Adjust orange accents and preview surfaces.' },
   { id: 'timer', name: 'Countdown timer', category: 'Utilities', summary: 'Start, pause, and reset a focus timer.' },
   { id: 'counter', name: 'Character counter', category: 'Inputs', summary: 'Write within a character limit.' },
@@ -28,19 +27,10 @@ export const components = [
   { id: 'progress', name: 'Progress stepper', category: 'Feedback', summary: 'Show and update progress through project stages.' },
   { id: 'inbox', name: 'Notification inbox', category: 'Productivity', summary: 'Track unread items and mark notifications read.' },
   { id: 'pricing', name: 'Pricing toggle', category: 'Commerce', summary: 'Compare monthly and annual pricing instantly.' },
-  { id: 'dice', name: 'Dice roller', category: 'Utilities', summary: 'Roll a die with a single action.' },
-  { id: 'palindrome', name: 'Palindrome check', category: 'Utilities', summary: 'Check a word or phrase in both directions.' },
   { id: 'kanban', name: 'Kanban board', category: 'Productivity', summary: 'Move a task through a three-stage workflow.' },
-  { id: 'quote', name: 'Quote card', category: 'Content', summary: 'Browse short quotes and copy the current one.' },
-  { id: 'calculator', name: 'Calculator', category: 'Utilities', summary: 'A compact calculator for two values.' },
-  { id: 'tip', name: 'Tip calculator', category: 'Utilities', summary: 'Estimate a tip and split a bill.' },
   { id: 'carousel', name: 'Image carousel', category: 'Interaction', summary: 'Browse three abstract visual panels.' },
   { id: 'accordion', name: 'Accordion', category: 'Interaction', summary: 'Expand and collapse supporting content.' },
-  { id: 'cart', name: 'Cart control', category: 'Commerce', summary: 'Add a sample item and update the order total.' },
   { id: 'navigation', name: 'Sliding navigation', category: 'Interaction', summary: 'Open a compact navigation drawer.' },
-  { id: 'memory', name: 'Memory cards', category: 'Games', summary: 'Find matching pairs in a memory game.' },
-  { id: 'mood', name: 'Mood tracker', category: 'Productivity', summary: 'Record a mood for the day.' },
-  { id: 'books', name: 'Book library', category: 'Content', summary: 'Search and sort a small library.' },
   { id: 'markdown', name: 'Markdown preview', category: 'Inputs', summary: 'Edit text and preview basic Markdown.' },
   { id: 'kit', name: 'Core UI kit', category: 'Foundation', summary: 'Compare the library’s button and surface styles.' },
   { id: 'signup', name: 'Signup form', category: 'Inputs', summary: 'A compact email form with native validation.' },
@@ -88,6 +78,24 @@ export const components = [
   { id: 'motion-typewriter', name: 'Typewriter', category: 'Animation', summary: 'Reveal a short line with a character-width mask.' },
   { id: 'motion-tabs', name: 'Animated tabs', category: 'Animation', summary: 'Switch the selected state in a compact segmented group.' },
   { id: 'motion-confetti', name: 'Confetti burst', category: 'Animation', summary: 'Celebrate an action with a small, reduced-motion-aware burst.' },
+  { id: 'payment', name: 'Checkout card', category: 'Commerce', summary: 'A compact payment form with card fields and a pay action.' },
+  { id: 'qr-code', name: 'QR code card', category: 'Widgets', summary: 'A scannable QR preview with a copy-link action.' },
+  { id: 'timeline', name: 'Activity timeline', category: 'Content', summary: 'Step through project milestones with state markers.' },
+  { id: 'tags', name: 'Tag input', category: 'Inputs', summary: 'Add and remove topic chips with keyboard support.' },
+  { id: 'keyboard', name: 'Keyboard demo', category: 'Interaction', summary: 'An animated mechanical keyboard that lights keys as you type.' },
+  { id: 'analog-clock', name: 'Analog clock', category: 'Utilities', summary: 'A live SVG clock with smooth sweeping hands.' },
+  { id: 'typing-test', name: 'Typing speed test', category: 'Utilities', summary: 'A 30-second WPM test with live character feedback.' },
+  { id: 'interactive-image', name: 'Interactive image', category: 'Interaction', summary: 'Tilt, RGB-split, and displacement on pointer move.' },
+  { id: 'cta-banner', name: 'CTA banner', category: 'Landing pages', summary: 'A dark gradient call-to-action band with dual actions.' },
+  { id: 'feature-columns', name: 'Feature columns', category: 'Landing pages', summary: 'A responsive div grid of icon feature cards.' },
+  { id: 'split-flap', name: 'Split-flap display', category: 'Widgets', summary: 'A Vestaboard-style flip board that cycles character messages.' },
+  { id: 'flipping-board', name: 'Text flipping board', category: 'Widgets', summary: 'An airport-split-flap board with cascading character flips.' },
+  { id: 'loader', name: 'Loading indicators', category: 'Feedback', summary: 'Spinner ring, bouncing dots, and equalizer bars.' },
+  { id: 'scratch-card', name: 'Scratch card', category: 'Widgets', summary: 'Scratch foil to reveal a prize — canvas-powered.' },
+  { id: 'rating', name: 'Star rating', category: 'Feedback', summary: 'Interactive 5-star rating with hover states.' },
+  { id: 'badges', name: 'Badge set', category: 'Foundation', summary: 'Accent, solid, outline, status, and count badges.' },
+  { id: 'navbar-variants', name: 'Navbar patterns', category: 'Navigation', summary: 'Glass, solid, underline, and pill navigation bars.' },
+  { id: 'customizable-card', name: 'Customizable card', category: 'Foundation', summary: 'Edit title, accent, radius, and glow live — props generate in real time.' },
 ] as const
 
 export type ComponentId = (typeof components)[number]['id']
@@ -95,7 +103,6 @@ export type ComponentId = (typeof components)[number]['id']
 export const previewFiles: Record<ComponentId, string> = {
   theme: 'ThemeSwitchPreview.tsx',
   tasks: 'TaskListPreview.tsx',
-  clock: 'DigitalClockPreview.tsx',
   palette: 'AccentControlsPreview.tsx',
   timer: 'CountdownTimerPreview.tsx',
   counter: 'CharacterCounterPreview.tsx',
@@ -122,19 +129,10 @@ export const previewFiles: Record<ComponentId, string> = {
   progress: 'ProgressStepperPreview.tsx',
   inbox: 'NotificationInboxPreview.tsx',
   pricing: 'PricingTogglePreview.tsx',
-  dice: 'DiceRollerPreview.tsx',
-  palindrome: 'PalindromeCheckerPreview.tsx',
   kanban: 'KanbanBoardPreview.tsx',
-  quote: 'QuoteCardPreview.tsx',
-  calculator: 'CalculatorPreview.tsx',
-  tip: 'TipCalculatorPreview.tsx',
   carousel: 'ImageCarouselPreview.tsx',
   accordion: 'AccordionPreview.tsx',
-  cart: 'CartControlPreview.tsx',
   navigation: 'SlidingNavigationPreview.tsx',
-  memory: 'MemoryGamePreview.tsx',
-  mood: 'MoodTrackerPreview.tsx',
-  books: 'BookLibraryPreview.tsx',
   markdown: 'MarkdownPreview.tsx',
   kit: 'CoreUIKitPreview.tsx',
   signup: 'SignupFormPreview.tsx',
@@ -182,7 +180,201 @@ export const previewFiles: Record<ComponentId, string> = {
   'motion-typewriter': 'MotionShowcasePreview.tsx',
   'motion-tabs': 'MotionShowcasePreview.tsx',
   'motion-confetti': 'MotionShowcasePreview.tsx',
+  'payment': 'PaymentPagePreview.tsx',
+  'qr-code': 'QrCodePreview.tsx',
+  'timeline': 'TimelinePreview.tsx',
+  'tags': 'TagInputPreview.tsx',
+  'keyboard': 'KeyboardPreview.tsx',
+  'analog-clock': 'AnalogClockPreview.tsx',
+  'typing-test': 'TypingTestPreview.tsx',
+  'interactive-image': 'InteractiveImagePreview.tsx',
+  'cta-banner': 'CtaBannerPreview.tsx',
+  'feature-columns': 'FeatureColumnsPreview.tsx',
+  'split-flap': 'SplitFlapPreview.tsx',
+  'flipping-board': 'TextFlippingBoardPreview.tsx',
+  'loader': 'LoaderPreview.tsx',
+  'scratch-card': 'ScratchCardPreview.tsx',
+  'rating': 'RatingPreview.tsx',
+  'badges': 'BadgePreview.tsx',
+  'navbar-variants': 'NavbarVariantsPreview.tsx',
+  'customizable-card': 'CustomizableCardPreview.tsx',
 }
 
 export const categoryList = ['All', ...new Set(components.map(({ category }) => category))]
+
+/** Per-component prop documentation shown in the Docs reference. */
+export const componentProps: Partial<Record<ComponentId, { name: string; type: string; default?: string; description: string }[]>> = {
+  'flipping-board': [
+    { name: 'text', type: 'string', description: 'Message to display — auto-wrapped across the board.' },
+    { name: 'rows', type: 'string[]', description: 'Explicit row array; overrides text when provided.' },
+    { name: 'speed', type: 'number', default: '1', description: 'Animation speed multiplier — lower is faster.' },
+  ],
+  'customizable-card': [
+    { name: 'title', type: 'string', default: '"Ship faster"', description: 'Card headline.' },
+    { name: 'accent', type: 'string', default: '"#ea580c"', description: 'Accent color for bar, button, and glow.' },
+    { name: 'radius', type: 'number', default: '16', description: 'Corner radius in pixels (0–28).' },
+    { name: 'glow', type: 'boolean', default: 'true', description: 'Toggle accent-colored drop shadow.' },
+  ],
+  'keyboard': [
+    { name: 'className', type: 'string', description: 'Additional classes for the keyboard wrapper.' },
+  ],
+  'split-flap': [],
+  'interactive-image': [
+    { name: 'images', type: '{ src, label }[]', description: 'Swap the image set by editing the layers array.' },
+  ],
+  'loader': [
+    { name: 'variant', type: "'ring' | 'dots' | 'bars'", description: 'Pick a loader style — edit the markup to isolate one.' },
+  ],
+  'rating': [
+    { name: 'max', type: 'number', default: '5', description: 'Number of stars — change the map range.' },
+    { name: 'value / onChange', type: 'number / fn', description: 'Make it controlled by lifting state.' },
+  ],
+  'scratch-card': [
+    { name: 'prize', type: 'ReactNode', description: 'Replace the prize layer content.' },
+    { name: 'threshold', type: 'number', default: '0.45', description: 'Fraction of foil cleared before reveal.' },
+  ],
+  'data-table': [
+    { name: 'columns', type: 'Column[]', description: 'Column definitions with accessor keys.' },
+    { name: 'rows', type: 'Row[]', description: 'Data rows to render.' },
+    { name: 'sortable', type: 'boolean', description: 'Enable column sorting.' },
+  ],
+  'commands': [
+    { name: 'commands', type: 'Command[]', description: 'Searchable command list.' },
+    { name: 'placeholder', type: 'string', description: 'Search input placeholder.' },
+  ],
+  'files': [
+    { name: 'accept', type: 'string', description: 'MIME types or extensions to allow.' },
+    { name: 'multiple', type: 'boolean', description: 'Allow multiple file selection.' },
+    { name: 'onDrop', type: '(files) => void', description: 'Fires with dropped FileList.' },
+  ],
+  'otp': [
+    { name: 'length', type: 'number', default: '6', description: 'Number of digit boxes.' },
+    { name: 'onComplete', type: '(code) => void', description: 'Fires when all digits are entered.' },
+  ],
+  'date-range': [
+    { name: 'value', type: '{ from, to }', description: 'Selected range — controlled state.' },
+    { name: 'onChange', type: '(range) => void', description: 'Range change callback.' },
+  ],
+  'search-select': [
+    { name: 'options', type: '{ label, value }[]', description: 'Selectable options.' },
+    { name: 'onSelect', type: '(option) => void', description: 'Selection callback.' },
+  ],
+  'wizard': [
+    { name: 'steps', type: 'Step[]', description: 'Wizard step definitions.' },
+    { name: 'onComplete', type: '(data) => void', description: 'Fires on final submit.' },
+  ],
+  'tags': [
+    { name: 'tags', type: 'string[]', description: 'Current tag list — controlled.' },
+    { name: 'onAdd / onRemove', type: 'fn', description: 'Tag mutation callbacks.' },
+    { name: 'maxTags', type: 'number', description: 'Optional tag limit.' },
+  ],
+  'timeline': [
+    { name: 'items', type: '{ title, body, date, status }[]', description: 'Timeline entries.' },
+    { name: 'orientation', type: "'vertical' | 'horizontal'", description: 'Layout direction.' },
+  ],
+  'accordion': [
+    { name: 'items', type: '{ title, content }[]', description: 'Expandable sections.' },
+    { name: 'allowMultiple', type: 'boolean', description: 'Allow several open at once.' },
+  ],
+  'tabs': [
+    { name: 'tabs', type: '{ id, label, content }[]', description: 'Tab definitions.' },
+    { name: 'defaultTab', type: 'string', description: 'Initially active tab id.' },
+  ],
+  'dialog': [
+    { name: 'open', type: 'boolean', description: 'Controlled open state.' },
+    { name: 'onClose', type: 'fn', description: 'Close callback — ESC and backdrop.' },
+    { name: 'title', type: 'string', description: 'Dialog heading.' },
+  ],
+  'toasts': [
+    { name: 'push', type: '(toast) => void', description: 'Add a toast — variants: success, error, info.' },
+    { name: 'duration', type: 'number', default: '4000', description: 'Auto-dismiss ms.' },
+  ],
+  'pricing': [
+    { name: 'plans', type: 'Plan[]', description: 'Pricing tiers with features and CTA.' },
+    { name: 'billing', type: "'monthly' | 'yearly'", description: 'Toggle period — controlled.' },
+  ],
+  'payment': [
+    { name: 'amount', type: 'number', description: 'Charge amount.' },
+    { name: 'onSuccess', type: 'fn', description: 'Payment confirmed callback.' },
+  ],
+  'kanban': [
+    { name: 'columns', type: 'Column[]', description: 'Board columns with cards.' },
+    { name: 'onMove', type: '(cardId, toColumn) => void', description: 'Drag-drop move callback.' },
+  ],
+  'drag-drop': [
+    { name: 'items', type: 'Item[]', description: 'Draggable items.' },
+    { name: 'onReorder', type: '(items) => void', description: 'Fires after drop.' },
+  ],
+  'carousel': [
+    { name: 'slides', type: 'ReactNode[]', description: 'Slide content.' },
+    { name: 'autoplay', type: 'boolean', description: 'Auto-advance interval.' },
+  ],
+  'modern-carousel': [
+    { name: 'slides', type: 'Slide[]', description: 'Slides with image, title, body.' },
+    { name: 'interval', type: 'number', description: 'Rotation ms.' },
+  ],
+  'stats': [
+    { name: 'stats', type: '{ value, label, suffix? }[]', description: 'Animated count-up metrics.' },
+    { name: 'duration', type: 'number', description: 'Count-up duration ms.' },
+  ],
+  'counter': [
+    { name: 'from / to', type: 'number', description: 'Count range.' },
+    { name: 'duration', type: 'number', description: 'Animation ms.' },
+  ],
+  'timer': [
+    { name: 'duration', type: 'number', description: 'Countdown length in seconds.' },
+    { name: 'onFinish', type: 'fn', description: 'Completion callback.' },
+  ],
+  'analog-clock': [],
+  'typing-test': [
+    { name: 'duration', type: 'number', default: '30', description: 'Test length in seconds.' },
+    { name: 'passage', type: 'string', description: 'Custom typing passage.' },
+  ],
+  'qr-code': [
+    { name: 'value', type: 'string', description: 'Encoded URL or text.' },
+    { name: 'size', type: 'number', description: 'Module count / pixel size.' },
+  ],
+  'contact': [
+    { name: 'onSubmit', type: '(data) => void', description: 'Form submit handler.' },
+    { name: 'fields', type: 'Field[]', description: 'Customize form fields.' },
+  ],
+  'signup': [
+    { name: 'onSubmit', type: '(data) => void', description: 'Registration handler.' },
+    { name: 'providers', type: 'string[]', description: 'OAuth provider buttons.' },
+  ],
+  'password': [
+    { name: 'value', type: 'string', description: 'Password being measured.' },
+    { name: 'showRules', type: 'boolean', description: 'List requirement checklist.' },
+  ],
+  'contrast': [
+    { name: 'fg / bg', type: 'string', description: 'Hex colors to compare — WCAG ratio output.' },
+  ],
+  'progress': [
+    { name: 'value', type: 'number', description: '0–100 progress.' },
+    { name: 'label', type: 'string', description: 'Optional caption.' },
+  ],
+  'inbox': [
+    { name: 'messages', type: 'Message[]', description: 'Notification items.' },
+    { name: 'onRead', type: '(id) => void', description: 'Mark-as-read callback.' },
+  ],
+  'segmented': [
+    { name: 'options', type: '{ label, value }[]', description: 'Segment choices.' },
+    { name: 'value / onChange', type: 'string / fn', description: 'Controlled selection.' },
+  ],
+  'switch': [
+    { name: 'checked / onChange', type: 'boolean / fn', description: 'Controlled toggle state.' },
+    { name: 'label', type: 'string', description: 'Accessible label.' },
+  ],
+  'slider': [
+    { name: 'min / max / step', type: 'number', description: 'Range bounds.' },
+    { name: 'value / onChange', type: 'number / fn', description: 'Controlled value.' },
+  ],
+  'theme': [
+    { name: 'theme / onChange', type: 'string / fn', description: 'Controlled theme switcher.' },
+  ],
+  'hamburger-menu': [
+    { name: 'links', type: '{ label, href }[]', description: 'Mobile nav links.' },
+    { name: 'open / onToggle', type: 'boolean / fn', description: 'Controlled menu state.' },
+  ],
+}
 export const featuredIds: ComponentId[] = ['contact', 'data-table', 'navbar-layout', 'image-bento', 'beam-card', 'pricing']

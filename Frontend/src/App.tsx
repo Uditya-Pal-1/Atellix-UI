@@ -1,52 +1,66 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronDown, Code2, Command, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { ArrowUpRight, BarChart3, CreditCard, Image as ImageIcon, Layers, LayoutGrid, Lock, MessageSquare, MousePointerClick, Navigation, Package, Palette, Type, Wand2, ChevronDown, Code2, Menu, Search, X } from 'lucide-react'
 import { MotionConfig, motion } from 'framer-motion'
 import lightLogo from './assets/atellix-logo.webp'
 import darkLogo from './assets/atellix-logo-dark-transparent.webp'
 import Footer from './components/Footer'
-import HomePlaygroundPreview from './components/HomePlaygroundPreview'
 import HomeThemeStudio from './components/HomeThemeStudio'
+import HeroShowcase from './components/HeroShowcase'
+import PremiumSpotlight from './components/PremiumSpotlight'
 import ReviewsSection from './components/ReviewsSection'
-import ProductPages, { type CartProduct } from './components/ProductPages'
-import { creatorLinks, productFeatures } from './data/siteContent'
+import { creatorLinks } from './data/siteContent'
 import { components as componentCatalog } from './data/componentCatalog'
 import './App.css'
 import './playground-preview.css'
+import './theme-refresh.css'
 
 const ComponentGallery = lazy(() => import('./components/ComponentGallery'))
+const DocsPage = lazy(() => import('./components/DocsPage'))
+const ContactPage = lazy(() => import('./components/ContactPage'))
 const DotPortrait = lazy(() => import('./components/DotPortrait'))
 const Playground = lazy(() => import('./components/Playground'))
 const SystemPage = lazy(() => import('./components/SystemPage'))
-const SplineScene = lazy(() => import('./components/SplineScene'))
+const AuthPage = lazy(() => import('./components/AuthPage'))
+const AdminPage = lazy(() => import('./components/AdminPage'))
+
+const categoryMarqueeItems = [
+  { category: 'Foundation', icon: <Layers size={15} /> },
+  { category: 'Inputs', icon: <MousePointerClick size={15} /> },
+  { category: 'Forms', icon: <MessageSquare size={15} /> },
+  { category: 'Data', icon: <BarChart3 size={15} /> },
+  { category: 'Navigation', icon: <Navigation size={15} /> },
+  { category: 'Feedback', icon: <Package size={15} /> },
+  { category: 'Layout', icon: <LayoutGrid size={15} /> },
+  { category: 'Landing pages', icon: <ImageIcon size={15} /> },
+  { category: 'Content', icon: <Type size={15} /> },
+  { category: 'Commerce', icon: <CreditCard size={15} /> },
+  { category: 'Security', icon: <Lock size={15} /> },
+  { category: 'Animation', icon: <Wand2 size={15} /> },
+  { category: 'Design tools', icon: <Palette size={15} /> },
+].map((item) => ({
+  ...item,
+  count: componentCatalog.filter((c) => c.category === item.category).length,
+}))
 
 const searchablePages = [
   { label: 'Components', description: 'Browse the interactive component library', path: '/components' },
   { label: 'Themes', description: 'Tune palettes and export design tokens', path: '/themes' },
   { label: 'Playground', description: 'Preview components and inspect the code', path: '/playground' },
+  { label: 'Docs', description: 'Guides for using AtellixUI in your project', path: '/docs' },
+  { label: 'Contact', description: 'Feedback, bug reports, and email', path: '/contact' },
   { label: 'Design system', description: 'Explore accessibility, spacing, and type', path: '/system' },
   { label: 'About AtellixUI', description: 'Learn about the project and its creator', path: '/about' },
-  { label: 'Blocks and templates', description: 'Browse copyable page products', path: '/shop' },
-  { label: 'Pricing', description: 'Compare AtellixUI plans', path: '/pricing' },
-  { label: 'Journal', description: 'Read design engineering notes', path: '/blog' },
-  { label: 'AI Studio', description: 'Get local suggestions from Atellix patterns', path: '/ai-studio' },
-  { label: 'Business services', description: 'Get help applying a design system', path: '/business' },
-  { label: 'Privacy policy', description: 'How account and review data are handled', path: '/privacy' },
-  { label: 'Terms of use', description: 'Terms for the AtellixUI prototype', path: '/terms' },
-  { label: 'License and copyright', description: 'Usage rights and attribution', path: '/license' },
   { label: 'Home', description: 'Return to the AtellixUI overview', path: '/' },
 ] as const
 
 function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const [theme, setTheme] = useState<'dark' | 'light'>('light')
   const [accentColor, setAccentColor] = useState('#ff8a3d')
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
   const [page, setPage] = useState<string>(() => {
     const path = window.location.pathname.replace(/\/+$/, '')
     return path ? path.slice(1) : 'home'
-  })
-  const [cart, setCart] = useState<CartProduct[]>(() => {
-    try { return JSON.parse(localStorage.getItem('atellix-cart') ?? '[]') as CartProduct[] } catch { return [] }
   })
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [quickSearchOpen, setQuickSearchOpen] = useState(false)
@@ -56,7 +70,6 @@ function App() {
   )
   const rootRef = useRef<HTMLDivElement>(null)
   const quickSearchInputRef = useRef<HTMLInputElement>(null)
-  const resourcesMenuRef = useRef<HTMLDetailsElement>(null)
   const normalizedSearchQuery = quickSearchQuery.trim().toLowerCase()
   const matchingPages = searchablePages.filter((item) =>
     `${item.label} ${item.description}`.toLowerCase().includes(normalizedSearchQuery),
@@ -91,10 +104,6 @@ function App() {
   }, [theme])
 
   useEffect(() => {
-    localStorage.setItem('atellix-cart', JSON.stringify(cart))
-  }, [cart])
-
-  useEffect(() => {
     const syncPage = () => {
       const path = window.location.pathname.replace(/\/+$/, '')
       setPage(path ? path.slice(1) : 'home')
@@ -107,13 +116,39 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const closeMenus = () => {
+      document.querySelectorAll<HTMLDetailsElement>('.nav-resources[open]').forEach((menu) => { menu.open = false })
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node
+      document.querySelectorAll<HTMLDetailsElement>('.nav-resources[open]').forEach((menu) => {
+        if (!menu.contains(target)) menu.open = false
+      })
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeMenus()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
+
+  useEffect(() => {
     const titles: Record<string, string> = {
       home: 'AtellixUI — Thoughtful React Components',
       themes: 'Themes — AtellixUI',
       components: 'Components — AtellixUI',
       playground: 'Playground — AtellixUI',
+      docs: 'Docs — AtellixUI',
+      contact: 'Contact — AtellixUI',
       system: 'Design System — AtellixUI',
       about: 'About — AtellixUI',
+      login: 'Sign in — AtellixUI',
+      register: 'Create account — AtellixUI',
+      admin: 'Admin — AtellixUI',
     }
     const readablePage = page.startsWith('blog/') ? 'Journal' : page.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
     document.title = titles[page] ?? (page === 'home' ? 'AtellixUI — Thoughtful React Components' : `${readablePage} — AtellixUI`)
@@ -205,7 +240,6 @@ function App() {
     setSelectedComponent(componentId)
     window.scrollTo({ top: 0, behavior: 'instant' })
     setMobileNavOpen(false)
-    if (resourcesMenuRef.current) resourcesMenuRef.current.open = false
   }
 
   const navigateToPage = (path: string) => {
@@ -213,31 +247,7 @@ function App() {
     const pathname = new URL(path, window.location.href).pathname.replace(/\/+$/, '')
     setPage(pathname ? pathname.slice(1) : 'home')
     setMobileNavOpen(false)
-    if (resourcesMenuRef.current) resourcesMenuRef.current.open = false
     window.scrollTo({ top: 0, behavior: 'instant' })
-  }
-
-  const addToCart = (product: CartProduct) => setCart((current) => {
-    return current.some((item) => item.id === product.id) ? current : [...current, product]
-  })
-  const removeFromCart = (id: string) => setCart((current) => {
-    return current.filter((item) => item.id !== id)
-  })
-  const handleProductNavigate = (path: string) => {
-    if (path.startsWith('/components?component=')) {
-      navigateToComponents(path.split('=')[1])
-      return
-    }
-    navigateToPage(path)
-  }
-
-  const updateCardGlow = (event: React.PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-
-    event.currentTarget.style.setProperty('--x', `${x}px`)
-    event.currentTarget.style.setProperty('--y', `${y}px`)
   }
 
   return (
@@ -267,10 +277,38 @@ function App() {
         </a>
 
         <ul id="primary-navigation" className={mobileNavOpen ? 'is-open' : ''}>
-          <li><a href="/components" aria-current={page === 'components' ? 'page' : undefined} onClick={(event) => {
-            event.preventDefault()
-            navigateToComponents()
-          }}>Components</a></li>
+          <li className="nav-resources-item">
+            <details className="nav-resources">
+              <summary aria-label="Open components menu">Components <ChevronDown size={14} aria-hidden="true" /></summary>
+              <div className="nav-resources-menu">
+                <a href="/components" onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToComponents()
+                }}>All components <span>{componentCatalog.length} interactive previews</span></a>
+                <a href="/components?component=contact" onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToComponents('contact')
+                }}>Contact form <span>Forms</span></a>
+                <a href="/components?component=data-table" onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToComponents('data-table')
+                }}>Data table <span>Data</span></a>
+                <a href="/components?component=dashboard-layout" onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToComponents('dashboard-layout')
+                }}>Dashboard layout <span>Layout</span></a>
+                <a href="/components?component=image-bento" onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToComponents('image-bento')
+                }}>Image bento <span>Landing pages</span></a>
+              </div>
+            </details>
+          </li>
           <li><a href="/themes" aria-current={page === 'themes' ? 'page' : undefined} onClick={(event) => {
             event.preventDefault()
             navigateToPage('/themes')
@@ -280,22 +318,29 @@ function App() {
             navigateToPage('/playground')
           }}>Playground</a></li>
           <li className="nav-resources-item">
-            <details className="nav-resources" ref={resourcesMenuRef}>
+            <details className="nav-resources">
               <summary aria-label="Open resources menu">Resources <ChevronDown size={14} aria-hidden="true" /></summary>
               <div className="nav-resources-menu">
+                <a href="/docs" aria-current={page === 'docs' ? 'page' : undefined} onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToPage('/docs')
+                }}>Docs <span>Usage guides</span></a>
                 <a href="/system" aria-current={page === 'system' ? 'page' : undefined} onClick={(event) => {
                   event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
                   navigateToPage('/system')
-                }}>Design system <span>Tokens, type, and accessibility</span></a>
+                }}>Design system <span>Tokens, type, accessibility</span></a>
                 <a href="/about" aria-current={page === 'about' ? 'page' : undefined} onClick={(event) => {
                   event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
                   navigateToPage('/about')
-                }}>About AtellixUI <span>Project and creator</span></a>
-                <a href="/shop" onClick={(event) => { event.preventDefault(); navigateToPage('/shop') }}>Blocks &amp; templates <span>Copyable product pages</span></a>
-                <a href="/blog" onClick={(event) => { event.preventDefault(); navigateToPage('/blog') }}>Journal <span>Design engineering notes</span></a>
-                <a href="/ai-studio" onClick={(event) => { event.preventDefault(); navigateToPage('/ai-studio') }}>Studio assistant <span>Pattern discovery prototype</span></a>
-                <a href="/pricing" onClick={(event) => { event.preventDefault(); navigateToPage('/pricing') }}>Pricing <span>Free core, planned bundles</span></a>
-                <a href="/business" onClick={(event) => { event.preventDefault(); navigateToPage('/business') }}>Business help <span>System setup and implementation</span></a>
+                }}>About <span>Project and creator</span></a>
+                <a href="/contact" onClick={(event) => {
+                  event.preventDefault()
+                  ;(event.currentTarget.closest('details') as HTMLDetailsElement).open = false
+                  navigateToPage('/contact')
+                }}>Contact <span>Feedback &amp; bug reports</span></a>
               </div>
             </details>
           </li>
@@ -305,7 +350,7 @@ function App() {
             </button>
           </li>
           <li className="mobile-nav-cta">
-            <a href="/themes" onClick={(event) => { event.preventDefault(); navigateToPage('/themes') }}>Explore themes <span aria-hidden="true">↗</span></a>
+            <a href="/playground" onClick={(event) => { event.preventDefault(); navigateToPage('/playground') }}>Open playground <span aria-hidden="true">↗</span></a>
           </li>
         </ul>
 
@@ -317,7 +362,7 @@ function App() {
         >
           <Search size={15} aria-hidden="true" />
           <span>Search</span>
-          <kbd><Command size={11} aria-hidden="true" /> K</kbd>
+          <kbd aria-hidden="true">⌘K</kbd>
         </button>
 
         <button
@@ -342,21 +387,31 @@ function App() {
           <span key={theme} className="theme-pull-control" aria-hidden="true">
             <span className="theme-pull-cap" />
             <span className="theme-pull-line" onClick={(event) => { event.stopPropagation(); toggleTheme() }}>
-              <svg className="theme-pull-rope" viewBox="0 0 18 54" focusable="false">
-                <path d="M9 0 C9 13 9 26 9 40">
+              <svg className="theme-pull-rope" viewBox="0 0 18 104" focusable="false">
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="0 0; -4 0; 3 0; -2 0; 0 0"
+                  keyTimes="0;0.28;0.55;0.8;1"
+                  calcMode="spline"
+                  keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1"
+                  dur="4.4s"
+                  repeatCount="indefinite"
+                />
+                <path d="M9 0 C9 18 9 34 9 52">
                   <animate
                     attributeName="d"
-                    values="M9 0 C9 13 9 26 9 40;M9 0 C9 12 16 23 12 36;M9 0 C9 13 2 28 6 43;M9 0 C9 13 9 26 9 40"
-                    keyTimes="0;0.32;0.7;1"
-                    keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1"
+                    values="M9 0 C9 18 9 34 9 52;M9 0 C8 16 16 28 11 44;M9 0 C10 20 2 36 8 56;M9 0 C9 17 15 30 7 48;M9 0 C9 18 9 34 9 52"
+                    keyTimes="0;0.25;0.5;0.75;1"
+                    keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1"
                     calcMode="spline"
-                    dur="1.25s"
-                    fill="freeze"
+                    dur="3.4s"
+                    repeatCount="indefinite"
                   />
                 </path>
-                <circle cx="9" cy="45" r="4">
-                  <animate attributeName="cx" values="9;12;6;9" keyTimes="0;0.32;0.7;1" keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1" calcMode="spline" dur="1.25s" fill="freeze" />
-                  <animate attributeName="cy" values="45;41;48;45" keyTimes="0;0.32;0.7;1" keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1" calcMode="spline" dur="1.25s" fill="freeze" />
+                <circle cx="9" cy="60" r="5.5">
+                  <animate attributeName="cx" values="9;14;4;10;9" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1" calcMode="spline" dur="3.4s" repeatCount="indefinite" />
+                  <animate attributeName="cy" values="60;54;66;57;60" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1;0.22 1 0.36 1" calcMode="spline" dur="3.4s" repeatCount="indefinite" />
                 </circle>
               </svg>
             </span>
@@ -365,15 +420,11 @@ function App() {
           <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
 
-        <a className="nav-search-trigger" href="/cart" aria-label={`Open cart with ${cart.length} items`} onClick={(event) => { event.preventDefault(); navigateToPage('/cart') }}>
-          <ShoppingBag size={15} aria-hidden="true" /><span>Cart{cart.length ? ` · ${cart.length}` : ''}</span>
-        </a>
-
-        <a className="nav-cta" href="/shop" onClick={(event) => {
+        <a className="nav-cta" href="/playground" onClick={(event) => {
           event.preventDefault()
-          navigateToPage('/shop')
+          navigateToPage('/playground')
         }}>
-          <span>Explore blocks</span>
+          <span>Open playground</span>
           <span aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -469,6 +520,7 @@ function App() {
                     <span className="theme-mode-status">{theme === 'light' ? 'Active' : 'Preview'}</span>
                   </button>
                 </div>
+                <HeroShowcase />
                 <div className="theme-studio-heading">
                   <span className="eyebrow">LIVE THEME STUDIO</span>
                   <h2>Fine-tune your design tokens.</h2>
@@ -515,8 +567,21 @@ function App() {
                 Choose Quick preview for an immediate, lightweight component setup, or switch to the live code editor to change React source and see it run.
               </p>
               <Playground theme={theme} />
+              <div className="playground-showcase"><HeroShowcase /></div>
             </div>
           </section>
+
+        ) : page === 'docs' ? (
+          <DocsPage onNavigate={navigateToPage} onOpenComponent={navigateToComponents} />
+
+        ) : page === 'contact' ? (
+          <ContactPage />
+
+        ) : page === 'login' || page === 'register' ? (
+          <AuthPage onNavigate={navigateToPage} />
+
+        ) : page === 'admin' ? (
+          <AdminPage onNavigate={navigateToPage} />
 
         ) : page === 'system' ? (
           <SystemPage
@@ -535,7 +600,7 @@ function App() {
               <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); navigateToPage('/') }}>← Back to AtellixUI</a>
               <span className="eyebrow">THE PERSON BEHIND THE SYSTEM</span>
               <h1>Built with curiosity.<br /><em>Designed for real work.</em></h1>
-              <p className="lead">AtellixUI is an independent component-system prototype exploring how thoughtful design, practical code, and motion can work together.</p>
+              <p className="lead">AtellixUI is an independent React component system built around thoughtful design, practical copy-paste code, and intentional motion.</p>
               <div className="about-founder-card">
                 <div className="about-founder-copy">
                   <span className="eyebrow">ARCHITECT & LEAD ENGINEER</span>
@@ -553,12 +618,28 @@ function App() {
                 </div>
                 <DotPortrait theme={theme} />
               </div>
-              <div className="about-note"><span className="system-index">ATX</span><p>AtellixUI is currently a frontend prototype. The component library, live playground, and design system are actively evolving; CLI and MCP distribution remain future product direction.</p></div>
+              <div className="about-note"><span className="system-index">ATX</span><p>AtellixUI pairs a growing component library with a live playground, a token-based theme studio, and a design system reference — all built to be copied into real products.</p></div>
+              <div className="about-why">
+                <span className="eyebrow">WHY THIS PROJECT EXISTS</span>
+                <div className="grid g3">
+                  <article className="card"><h3>Designs that ship</h3><p>Most component libraries stop at visuals. AtellixUI treats every preview as production-minded code — keyboard support, tokens, and motion included — so copying a component means copying a pattern, not a screenshot.</p></article>
+                  <article className="card"><h3>Tokens over taste</h3><p>The whole system reads from a small set of CSS custom properties. Change the accent once and every component, page, and preview follows — which is how real design systems stay consistent at scale.</p></article>
+                  <article className="card"><h3>Learning in public</h3><p>This started as a personal exploration of how far a single developer can push interface craft. Every component is a small lesson in interaction design, accessibility, and motion — built openly so others can learn from it.</p></article>
+                </div>
+              </div>
             </div>
           </section>
 
         ) : page !== 'home' ? (
-          <ProductPages page={page} cart={cart} onAddToCart={addToCart} onRemoveFromCart={removeFromCart} onNavigate={handleProductNavigate} onCopy={handleCopy} />
+          <section className="section-block">
+            <div className="wrap">
+              <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); navigateToPage('/') }}>← Back to AtellixUI</a>
+              <span className="eyebrow">404</span>
+              <h1>That page has moved.</h1>
+              <p className="lead">The page you're looking for isn't part of the AtellixUI component library.</p>
+              <button type="button" className="btn" onClick={() => navigateToPage('/components')}>Browse components <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
         ) : (
           <>
           <section className="hero">
@@ -594,37 +675,9 @@ function App() {
             </div>
 
             <div className="hero-visual reveal">
-              <div className="hero-art">
-                <div className="hero-art-glow" />
-                <div className="relative isolate h-[min(68vw,490px)] min-h-[350px] w-full overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-950 shadow-2xl shadow-orange-950/20">
-                  <img
-                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85"
-                    alt="A designer working on a laptop in a sunlit studio"
-                    className="absolute inset-0 h-full w-full object-cover object-center opacity-75 transition duration-700 hover:scale-[1.03]"
-                    fetchPriority="high"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-zinc-950 via-zinc-950/35 to-transparent" />
-                  <div className="absolute right-5 top-5 z-10 size-24 overflow-hidden rounded-2xl border border-white/15 bg-zinc-950/60 shadow-xl backdrop-blur sm:right-8 sm:top-8 sm:size-32">
-                    <Suspense fallback={<span className="grid h-full place-items-center text-xs text-orange-200">3D scene</span>}><SplineScene /></Suspense>
-                    <a href="https://spline.design/" target="_blank" rel="noreferrer" aria-label="Open Spline" className="absolute inset-x-0 bottom-0 bg-zinc-950/75 px-2 py-1 text-center text-[9px] text-white/65">Interactive 3D</a>
-                  </div>
-                  <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-zinc-950/70 p-5 shadow-xl backdrop-blur-xl sm:inset-x-8 sm:bottom-8 sm:p-6">
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.22em] text-orange-300">Made for the work</span>
-                        <p className="m-0 text-lg font-semibold tracking-tight text-white sm:text-2xl">Thoughtful details. Real products.</p>
-                      </div>
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-orange-300/40 text-orange-200" aria-hidden="true">↗</span>
-                    </div>
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white/65">
-                      <span className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-emerald-400" /> A component system built to move with you</span>
-                      <span className="text-[10px] text-white/45">Photo by Wenbin Sia / Unsplash</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <HeroShowcase />
               <div className="hero-visual-meta">
-                <span>Built on a token-first foundation</span>
+                <span>Live component preview</span>
                 <span className="hero-meta-line" />
                 <span>React · TypeScript · Tailwind</span>
               </div>
@@ -632,35 +685,36 @@ function App() {
           </div>
           </section>
 
-          <section id="system" className="section-block reveal">
-          <div className="wrap">
-            <span className="eyebrow">Why teams pick AtellixUI</span>
-              <h2>Useful patterns you can explore and adapt.</h2>
-            <p className="lead">
-              Preview interactive examples, check practical accessibility details, and adjust shared tokens before bringing a pattern into your own product.
-            </p>
-
-            <div className="grid g3">
-              {productFeatures.map((feature) => (
-                <article
-                  key={feature.title}
-                  className="card reveal"
-                  onPointerMove={updateCardGlow}
-                  onPointerLeave={(event) => {
-                    event.currentTarget.style.setProperty('--x', '50%')
-                    event.currentTarget.style.setProperty('--y', '50%')
-                  }}
-                >
-                  <div className="tag">{feature.category}</div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                  <a className="card-link" href="/playground" onClick={(event) => { event.preventDefault(); navigateToPage('/playground') }}>Explore in playground <span aria-hidden="true">↗</span></a>
-                </article>
-              ))}
-            </div>
+        <section className="component-marquee" aria-label="Component categories">
+          <div className="marquee-track">
+            {[...componentCatalog, ...componentCatalog].map((item, index) => (
+              <span className="marquee-item" key={`${item.id}-${index}`} aria-hidden={index >= componentCatalog.length}>
+                {item.name} <small>{item.category}</small>
+              </span>
+            ))}
           </div>
         </section>
 
+        <section className="component-marquee component-marquee-icons" aria-label="Component categories">
+          <div className="marquee-track marquee-track-reverse">
+            {[...categoryMarqueeItems, ...categoryMarqueeItems].map((item, index) => (
+              <a
+                className="marquee-item marquee-item-icon"
+                key={`${item.category}-${index}`}
+                href={`/components?category=${encodeURIComponent(item.category)}`}
+                aria-hidden={index >= categoryMarqueeItems.length}
+                tabIndex={index >= categoryMarqueeItems.length ? -1 : 0}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigateToComponents()
+                }}
+              >
+                <span className="marquee-item-icon-badge">{item.icon}</span>
+                {item.category} <small>{item.count}</small>
+              </a>
+            ))}
+          </div>
+        </section>
 
         <section id="components" className="section-block reveal">
           <div className="wrap">
@@ -680,66 +734,7 @@ function App() {
             <button type="button" className="components-explore-button" onClick={() => navigateToComponents()}>
               Explore all components <span aria-hidden="true">↗</span>
             </button>
-          </div>
-        </section>
-
-
-        <section id="sandbox" className="section-block reveal">
-          <div className="wrap">
-            <span className="eyebrow">INTERACTIVE WORKBENCH</span>
-            <h2>From first tweak to ready-to-use code.</h2>
-            <p className="lead">
-              Shape a component, preview responsive states in real-time, inspect clean TSX code, and launch into the live Sandpack IDE.
-            </p>
-            <Suspense fallback={<div className="route-loading" role="status">Loading playground…</div>}>
-              <HomePlaygroundPreview onNavigate={() => navigateToPage('/playground')} />
-            </Suspense>
-          </div>
-        </section>
-
-
-        <section className="section-block reveal">
-          <div className="wrap grid gap-4 sm:grid-cols-3">
-            {[
-              ['01 / Explore', 'Try component states and find a pattern that fits.'],
-              ['02 / Tune', 'Adjust colors and tokens in the live theme studio.'],
-              ['03 / Adapt', 'Inspect the source and shape it for your product.'],
-            ].map(([title, copy]) => <article key={title} className="card !p-6"><span className="eyebrow">{title}</span><p className="mb-0 mt-3 text-sm leading-6">{copy}</p></article>)}
-          </div>
-        </section>
-
-        <section className="section-block reveal">
-          <div className="wrap grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
-            <article className="card !p-8 sm:!p-10">
-              <span className="eyebrow">STUDIO ASSISTANT</span>
-              <h2>Find a useful starting point, faster.</h2>
-              <p>Describe an interface need and get local suggestions from the component library. Your prompt stays in this browser in the current prototype.</p>
-              <button type="button" className="btn" onClick={() => navigateToPage('/ai-studio')}>Try the assistant <span aria-hidden="true">↗</span></button>
-            </article>
-            <article className="card !p-8 sm:!p-10">
-              <span className="eyebrow">BLOCKS &amp; TEMPLATES</span>
-              <h2>Copy a page. Make it yours.</h2>
-              <p>Explore page and section previews, copy the starter source, and save bundles to your local cart.</p>
-              <button type="button" className="btn" onClick={() => navigateToPage('/shop')}>Explore blocks <span aria-hidden="true">↗</span></button>
-            </article>
-          </div>
-        </section>
-
-        <section id="theme" className="section-block reveal">
-          <div className="wrap">
-            <span className="eyebrow">TOKEN LABORATORY</span>
-            <h2>Configure the visual language to fit your product.</h2>
-            <p className="lead">
-              One shared token store keeps your site, previews, and primitives in sync. Switch between deep obsidian and warm ivory, customize radiant accents, and export clean JSON tokens.
-            </p>
-            <HomeThemeStudio
-              currentTheme={theme}
-              accentColor={accentColor}
-              onToggleTheme={toggleTheme}
-              onSelectAccent={(token) => {
-                applyAccent(token)
-              }}
-            />
+            <PremiumSpotlight />
           </div>
         </section>
 
@@ -755,45 +750,44 @@ function App() {
                 ['SaaS & productivity', 'Dashboards, settings, and multi-step work flows.'],
                 ['Commerce & fintech', 'Pricing, checkout patterns, and clear data surfaces.'],
                 ['Creator & developer tools', 'Portfolios, docs, and expressive interactive pages.'],
-              ].map(([title, text]) => <article className="card" key={title}><span className="tag">PRODUCT CONTEXT</span><h3>{title}</h3><p>{text}</p></article>)}
+              ].map(([title, text]) => <article className="card product-context-card" key={title}><span className="tag">PRODUCT CONTEXT</span><h3>{title}</h3><p>{text}</p></article>)}
+            </div>
+            <div className="context-stats">
+              {[
+                [String(componentCatalog.length), 'interactive components'],
+                [String(new Set(componentCatalog.map(c=>c.category)).size), 'organized categories'],
+                ['2', 'hand-tuned themes'],
+                ['100%', 'token-driven surfaces'],
+              ].map(([value, label]) => (
+                <div className="context-stat" key={label}><strong>{value}</strong><span>{label}</span></div>
+              ))}
             </div>
           </div>
         </section>
         <ReviewsSection />
         <section className="section-block reveal">
           <div className="wrap grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
-            <div><span className="eyebrow">Common questions</span><h2>Start small. Make it yours.</h2><p className="lead">AtellixUI is an evolving component playground. Use each example as a starting point and review the code for your own product needs.</p></div>
+            <div><span className="eyebrow">Common questions</span><h2>Start small. Make it yours.</h2><p className="lead">AtellixUI gives you production-minded starting points. Every preview is real, interactive code you can adapt to your product.</p></div>
             <div className="grid gap-3">
               {[
-                ['Is this a published npm package?', 'No. The current library is a website prototype with interactive examples and source previews.'],
-                ['Can I use the examples in a product?', 'Review the project license and each dependency before reuse. A final reusable component license is still being prepared.'],
-                ['Does Studio Assistant use a hosted AI?', 'No. It currently matches prompts against the local component catalog; prompts are not sent to an AI provider.'],
-              ].map(([question, answer]) => <details key={question} className="rounded-2xl border border-white/10 bg-white/[.025] p-5"><summary className="cursor-pointer font-medium marker:text-orange-300">{question}</summary><p className="mb-0 mt-3 text-sm leading-6 text-zinc-400">{answer}</p></details>)}
+                ['Is this a published npm package?', 'AtellixUI is currently a web-based library — copy components directly from the source panel. Package distribution is on the roadmap.'],
+                ['Can I use the components in a product?', 'Yes — every preview ships as readable TSX you own and adapt. Review the repo license for full terms.'],
+                ['Does the playground need internet?', 'Basic previews run locally. The optional live code editor mode uses Sandpack and requires a connection.'],
+              ].map(([question, answer]) => <details key={question} className="faq-item"><summary className="cursor-pointer font-medium marker:text-orange-300">{question}</summary><p className="mb-0 mt-3 text-sm leading-6 text-zinc-400">{answer}</p></details>)}
             </div>
           </div>
         </section>
 
-        <section id="creator" className="section-block creator-block reveal">
-          <div className="wrap creator-wrap">
-            <div className="creator-copy">
-              <span className="eyebrow">Architect & Lead Engineer</span>
-              <h2>Uditya Pal</h2>
-              <p>
-                Full-Stack MERN / Next.js Developer & WebXR Engineer crafting product systems that
-                unify beautiful interfaces with measurable engineering discipline.
-              </p>
-
-              <div className="link-row">
-                {creatorLinks.map((link) => (
-                  <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="profile-link">
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <DotPortrait theme={theme} />
+        <section className="cta-band reveal">
+          <span className="eyebrow">GET STARTED</span>
+          <div className="cta-chip-row" aria-hidden="true">
+            {[componentCatalog.length + ' components', new Set(componentCatalog.map(c=>c.category)).size + ' categories', '2 themes', 'Copy-paste TSX', 'Token-driven', 'Accessible by default'].map((chip) => (
+              <span className="cta-chip" key={chip}>{chip}</span>
+            ))}
           </div>
+          <h2>{componentCatalog.length} components. One consistent language.</h2>
+          <p>Browse the library, tune the tokens, and copy production-ready React patterns into your next interface.</p>
+          <button type="button" className="btn" onClick={() => navigateToComponents()}>Explore the library <span aria-hidden="true">↗</span></button>
         </section>
 
           </>

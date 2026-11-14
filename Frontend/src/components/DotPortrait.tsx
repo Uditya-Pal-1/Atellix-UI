@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import portraitImage from '../assets/architect-portrait.png'
+import portraitImage from '../assets/architect-portrait.webp'
 import type { Theme } from './ui/types'
 
 interface DotPortraitProps {

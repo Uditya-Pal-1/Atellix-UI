@@ -1,9 +1,11 @@
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { User } from '../models/User.js'
+import { Review } from '../models/Review.js'
+import { Inquiry } from '../models/Inquiry.js'
 import { getDbStatus } from '../utils/db.js'
 
-const publicUser = (user) => ({ id: user._id, name: user.name, email: user.email, avatarUrl: user.avatarUrl })
+const publicUser = (user) => ({ id: user._id, name: user.name, email: user.email, avatarUrl: user.avatarUrl, role: user.role ?? 'user' })
 const cookieOptions = () => ({
   httpOnly: true,
   sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
@@ -41,7 +43,9 @@ export async function register(req, res, next) {
     if (password.length < 10 || password.length > 128) return res.status(400).json({ success: false, message: 'Password must be 10–128 characters.' })
     if (avatarUrl && (!/^https:\/\//i.test(avatarUrl) || avatarUrl.length > 500)) return res.status(400).json({ success: false, message: 'Profile photo must be an HTTPS URL under 500 characters.' })
     const passwordHash = await bcrypt.hash(password, 12)
-    const user = await User.create({ name, email, passwordHash, avatarUrl })
+    const admins = (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
+    const role = admins.includes(email) ? 'admin' : 'user'
+    const user = await User.create({ name, email, passwordHash, avatarUrl, role })
     return res.status(201).json({ success: true, user: issueSession(user, res) })
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ success: false, message: 'An account with this email already exists.' })
@@ -58,6 +62,8 @@ export async function login(req, res, next) {
     if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
       return res.status(401).json({ success: false, message: 'Email or password is incorrect.' })
     }
+    user.lastLoginAt = new Date()
+    await user.save()
     return res.json({ success: true, user: issueSession(user, res) })
   } catch (error) {
     return next(error)
@@ -71,4 +77,47 @@ export function logout(_req, res) {
 
 export function currentUser(req, res) {
   return res.json({ success: true, user: publicUser(req.user) })
+}
+
+export function requireAdmin(req, res, next) {
+  if (req.user?.role !== 'admin') return res.status(403).json({ success: false, message: 'Admin access required.' })
+  return next()
+}
+
+export async function adminStats(_req, res, next) {
+  try {
+    const [users, reviews, inquiries, admins] = await Promise.all([
+      User.countDocuments(),
+      Review.countDocuments(),
+      Inquiry.countDocuments(),
+      User.countDocuments({ role: 'admin' }),
+    ])
+    const latest = await User.find().sort({ createdAt: -1 }).limit(5).select('name email role createdAt lastLoginAt')
+    return res.json({ success: true, stats: { users, reviews, inquiries, admins, latestUsers: latest } })
+  } catch (error) { return next(error) }
+}
+
+export async function adminUsers(req, res, next) {
+  try {
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1)
+    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 20))
+    const [users, total] = await Promise.all([
+      User.find().sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).select('name email avatarUrl role createdAt lastLoginAt'),
+      User.countDocuments(),
+    ])
+    return res.json({ success: true, users, total, page, pages: Math.ceil(total / limit) })
+  } catch (error) { return next(error) }
+}
+
+export async function adminSetRole(req, res, next) {
+  try {
+    const { userId } = req.params
+    const role = req.body?.role === 'admin' ? 'admin' : 'user'
+    if (userId === String(req.user._id) && role !== 'admin') {
+      return res.status(400).json({ success: false, message: 'You cannot remove your own admin role.' })
+    }
+    const user = await User.findByIdAndUpdate(userId, { role }, { new: true }).select('name email role')
+    if (!user) return res.status(404).json({ success: false, message: 'User not found.' })
+    return res.json({ success: true, user })
+  } catch (error) { return next(error) }
 }

@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 const photos = [
   {
     src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=80',
@@ -20,14 +22,31 @@ const photos = [
 ]
 
 export default function ImageBentoPreview() {
+  const [active, setActive] = useState<number | null>(null)
+
   return (
     <div className="grid h-[360px] grid-cols-3 grid-rows-2 gap-3 overflow-hidden rounded-2xl">
-      {photos.map((photo) => (
-        <figure className={`group relative m-0 overflow-hidden rounded-xl bg-zinc-900 ${photo.className}`} key={photo.src}>
-          <img className="h-full w-full object-cover transition duration-500 group-hover:scale-105" src={photo.src} alt={photo.alt} loading="lazy" />
+      {photos.map((photo, i) => (
+        <button
+          type="button"
+          key={photo.src}
+          onClick={() => setActive(active === i ? null : i)}
+          aria-pressed={active === i}
+          aria-label={photo.alt}
+          className={`group relative m-0 cursor-pointer overflow-hidden rounded-xl border-0 bg-zinc-900 p-0 text-left ${photo.className} ${active === i ? 'ring-2 ring-[var(--accent)]' : ''}`}
+        >
+          <img
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10" />
-          <figcaption className="absolute inset-x-3 bottom-3 text-xs font-medium text-white sm:inset-x-4 sm:bottom-4 sm:text-sm">{photo.label}</figcaption>
-        </figure>
+          <figcaption className="absolute inset-x-3 bottom-3 text-xs font-medium text-white sm:inset-x-4 sm:bottom-4 sm:text-sm">
+            {photo.label}
+            <span className="ml-2 text-[10px] uppercase tracking-wider text-white/60">{active === i ? 'selected' : 'tap'}</span>
+          </figcaption>
+        </button>
       ))}
     </div>
   )

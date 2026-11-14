@@ -75,7 +75,7 @@ export default function ComprehensiveFooterPreview() {
               <li><a href="https://github.com/Uditya-Pal-1" target="_blank" rel="noreferrer">GitHub</a></li>
               <li><a href="https://x.com/Aman_pal_1" target="_blank" rel="noreferrer">X (Twitter)</a></li>
               <li><a href="https://www.linkedin.com/in/udityapal/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-              <li><a href="https://my-portfolio-uditya-pal.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a></li>
+              <li><a href="https://portfolio-website-nine-murex-90.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a></li>
             </ul>
           </div>
         </div>

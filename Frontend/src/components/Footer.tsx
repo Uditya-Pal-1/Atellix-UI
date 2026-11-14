@@ -1,4 +1,4 @@
-import { useState, type FC, type MouseEvent, type PointerEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FC, type MouseEvent, type PointerEvent } from 'react'
 import { ArrowDown, ArrowUpRight, Check, Copy, Code2, Sparkles } from 'lucide-react'
 import lightLogo from '../assets/atellix-logo.webp'
 import darkLogo from '../assets/atellix-logo-dark-transparent.webp'
@@ -9,10 +9,30 @@ interface FooterProps {
 }
 
 const installCommand = 'npm run dev'
+const api = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
+interface FooterUser {
+  name: string
+  avatarUrl?: string
+}
 
 export const Footer: FC<FooterProps> = ({ theme = 'dark', onNavigate }) => {
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
+  const [user, setUser] = useState<FooterUser | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void fetch(`${api}/api/account/me`, { credentials: 'include' })
+      .then(async (response) => (response.ok ? response.json() : null))
+      .then((result) => {
+        if (active && result?.user) setUser(result.user)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (!onNavigate) return
@@ -46,7 +66,19 @@ export const Footer: FC<FooterProps> = ({ theme = 'dark', onNavigate }) => {
   }
 
   return (
-    <footer className="site-footer">
+    <footer
+      className="site-footer"
+      onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+        event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
+      }}
+    >
+      <div className="footer-particles" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, index) => (
+          <i key={index} style={{ '--d': `${index * 0.9}s`, '--x': `${8 + (index % 7) * 13}%`, '--s': `${2 + (index % 3)}px` } as CSSProperties} />
+        ))}
+      </div>
       <div className="wrap site-footer-inner">
         <div
           className="footer-intro"
@@ -71,6 +103,7 @@ export const Footer: FC<FooterProps> = ({ theme = 'dark', onNavigate }) => {
           </div>
 
           <div className="footer-cta-card">
+            <div className="footer-mesh-edge" aria-hidden="true" />
             <div className="footer-orbit" aria-hidden="true"><i /><i /><i /><span /></div>
             <span className="eyebrow"><Sparkles size={13} aria-hidden="true" /> BUILD WITH INTENTION</span>
             <h2>Make your next interface feel considered.</h2>
@@ -92,27 +125,29 @@ export const Footer: FC<FooterProps> = ({ theme = 'dark', onNavigate }) => {
             <a href="/components" onClick={(event) => handleClick(event, '/components')}>Component library <ArrowUpRight size={12} aria-hidden="true" /></a>
             <a href="/themes" onClick={(event) => handleClick(event, '/themes')}>Theme studio <ArrowUpRight size={12} aria-hidden="true" /></a>
             <a href="/playground" onClick={(event) => handleClick(event, '/playground')}>Live playground <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/shop" onClick={(event) => handleClick(event, '/shop')}>Blocks &amp; templates <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/pricing" onClick={(event) => handleClick(event, '/pricing')}>Pricing <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/blog" onClick={(event) => handleClick(event, '/blog')}>Journal <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/docs" onClick={(event) => handleClick(event, '/docs')}>Documentation <ArrowUpRight size={12} aria-hidden="true" /></a>
           </nav>
           <nav aria-label="Design resources">
             <h2>Foundations</h2>
             <a href="/system" onClick={(event) => handleClick(event, '/system')}>Design system <ArrowUpRight size={12} aria-hidden="true" /></a>
             <a href="/themes" onClick={(event) => handleClick(event, '/themes')}>Color &amp; tokens <ArrowUpRight size={12} aria-hidden="true" /></a>
             <a href="/about" onClick={(event) => handleClick(event, '/about')}>About AtellixUI <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/privacy" onClick={(event) => handleClick(event, '/privacy')}>Privacy <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/terms" onClick={(event) => handleClick(event, '/terms')}>Terms of use <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/license" onClick={(event) => handleClick(event, '/license')}>License &amp; copyright <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/copyright" onClick={(event) => handleClick(event, '/copyright')}>Copyright notice <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/contact" onClick={(event) => handleClick(event, '/contact')}>Contact <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/login" onClick={(event) => handleClick(event, '/login')}>Sign in / Register <ArrowUpRight size={12} aria-hidden="true" /></a>
           </nav>
           <nav aria-label="Connect with AtellixUI">
             <h2>Connect</h2>
             <a href="https://github.com/Uditya-Pal-1" target="_blank" rel="noreferrer"><Code2 size={14} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="https://my-portfolio-uditya-pal.vercel.app/" target="_blank" rel="noreferrer">Portfolio <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="https://portfolio-website-nine-murex-90.vercel.app/" target="_blank" rel="noreferrer">Portfolio <ArrowUpRight size={12} aria-hidden="true" /></a>
           </nav>
           <div className="footer-principles">
-            <span className="footer-principles-mark" aria-hidden="true">A</span>
+            <span className="footer-principles-mark" aria-hidden="true">
+              {user?.avatarUrl ? (
+                <img src={user.avatarUrl} alt="" width={30} height={30} />
+              ) : (
+                (user?.name.trim().slice(0, 1) || 'A').toUpperCase()
+              )}
+            </span>
             <p>Designed around useful motion, accessible contrast, and a consistent visual language.</p>
             <span className="footer-principles-note">REACT · TYPESCRIPT · DESIGN TOKENS</span>
           </div>

@@ -17,10 +17,7 @@ const AdvancedTablePreview = lazy(() => import('./ui/AdvancedTablePreview'))
 const AppCardPreview = lazy(() => import('./ui/AppCardPreview'))
 const BentoLayoutPreview = lazy(() => import('./ui/BentoLayoutPreview'))
 const BorderBeamCardPreview = lazy(() => import('./ui/BorderBeamCardPreview'))
-const BookLibraryPreview = lazy(() => import('./ui/BookLibraryPreview'))
 const BreadcrumbsPreview = lazy(() => import('./ui/BreadcrumbsPreview'))
-const CalculatorPreview = lazy(() => import('./ui/CalculatorPreview'))
-const CartControlPreview = lazy(() => import('./ui/CartControlPreview'))
 const CharacterCounterPreview = lazy(() => import('./ui/CharacterCounterPreview'))
 const CommandPalettePreview = lazy(() => import('./ui/CommandPalettePreview'))
 const ConfirmDialogPreview = lazy(() => import('./ui/ConfirmDialogPreview'))
@@ -34,8 +31,6 @@ const DashboardLayoutPreview = lazy(() => import('./ui/DashboardLayoutPreview'))
 const DataTablePreview = lazy(() => import('./ui/DataTablePreview'))
 const DateRangePreview = lazy(() => import('./ui/DateRangePreview'))
 const DesignSliderPreview = lazy(() => import('./ui/DesignSliderPreview'))
-const DigitalClockPreview = lazy(() => import('./ui/DigitalClockPreview'))
-const DiceRollerPreview = lazy(() => import('./ui/DiceRollerPreview'))
 const DragDropBoardPreview = lazy(() => import('./ui/DragDropBoardPreview'))
 const FeatureGridPreview = lazy(() => import('./ui/FeatureGridPreview'))
 const FileDropzonePreview = lazy(() => import('./ui/FileDropzonePreview'))
@@ -48,20 +43,16 @@ const ImageBentoPreview = lazy(() => import('./ui/ImageBentoPreview'))
 const InteractiveControlsPreview = lazy(() => import('./ui/InteractiveControlsPreview'))
 const KanbanBoardPreview = lazy(() => import('./ui/KanbanBoardPreview'))
 const MarkdownPreview = lazy(() => import('./ui/MarkdownPreview'))
-const MemoryGamePreview = lazy(() => import('./ui/MemoryGamePreview'))
 const ModernCarouselPreview = lazy(() => import('./ui/ModernCarouselPreview'))
-const MoodTrackerPreview = lazy(() => import('./ui/MoodTrackerPreview'))
 const NavBarLayoutPreview = lazy(() => import('./ui/NavBarLayoutPreview'))
 const NotificationInboxPreview = lazy(() => import('./ui/NotificationInboxPreview'))
 const OtpInputPreview = lazy(() => import('./ui/OtpInputPreview'))
 const PageHeaderPreview = lazy(() => import('./ui/PageHeaderPreview'))
 const PaginationPreview = lazy(() => import('./ui/PaginationPreview'))
-const PalindromeCheckerPreview = lazy(() => import('./ui/PalindromeCheckerPreview'))
 const PasswordStrengthPreview = lazy(() => import('./ui/PasswordStrengthPreview'))
 const PricingTogglePreview = lazy(() => import('./ui/PricingTogglePreview'))
 const ProfileCardLayoutPreview = lazy(() => import('./ui/ProfileCardLayoutPreview'))
 const ProgressStepperPreview = lazy(() => import('./ui/ProgressStepperPreview'))
-const QuoteCardPreview = lazy(() => import('./ui/QuoteCardPreview'))
 const ResponsiveMetricGridPreview = lazy(() => import('./ui/ResponsiveMetricGridPreview'))
 const SearchSelectPreview = lazy(() => import('./ui/SearchSelectPreview'))
 const SegmentedControlPreview = lazy(() => import('./ui/SegmentedControlPreview'))
@@ -73,11 +64,28 @@ const SwitchControlPreview = lazy(() => import('./ui/SwitchControlPreview'))
 const TaskListPreview = lazy(() => import('./ui/TaskListPreview'))
 const TestimonialLayoutPreview = lazy(() => import('./ui/TestimonialLayoutPreview'))
 const ThemeSwitchPreview = lazy(() => import('./ui/ThemeSwitchPreview'))
-const TipCalculatorPreview = lazy(() => import('./ui/TipCalculatorPreview'))
 const ToastCenterPreview = lazy(() => import('./ui/ToastCenterPreview'))
 const TooltipPreview = lazy(() => import('./ui/TooltipPreview'))
+const AnalogClockPreview = lazy(() => import('./ui/AnalogClockPreview'))
 const UserInfoCardPreview = lazy(() => import('./ui/UserInfoCardPreview'))
 const WizardFormPreview = lazy(() => import('./ui/WizardFormPreview'))
+const PaymentPagePreview = lazy(() => import('./ui/PaymentPagePreview'))
+const QrCodePreview = lazy(() => import('./ui/QrCodePreview'))
+const TimelinePreview = lazy(() => import('./ui/TimelinePreview'))
+const TagInputPreview = lazy(() => import('./ui/TagInputPreview'))
+const KeyboardDemoPreview = lazy(() => import('./ui/KeyboardDemoPreview'))
+const TypingTestPreview = lazy(() => import('./ui/TypingTestPreview'))
+const InteractiveImagePreview = lazy(() => import('./ui/InteractiveImagePreview'))
+const CtaBannerPreview = lazy(() => import('./ui/CtaBannerPreview'))
+const FeatureColumnsPreview = lazy(() => import('./ui/FeatureColumnsPreview'))
+const SplitFlapPreview = lazy(() => import('./ui/SplitFlapPreview'))
+const TextFlippingBoardPreview = lazy(() => import('./ui/TextFlippingBoardPreview'))
+const LoaderPreview = lazy(() => import('./ui/LoaderPreview'))
+const ScratchCardPreview = lazy(() => import('./ui/ScratchCardPreview'))
+const RatingPreview = lazy(() => import('./ui/RatingPreview'))
+const BadgePreview = lazy(() => import('./ui/BadgePreview'))
+const NavbarVariantsPreview = lazy(() => import('./ui/NavbarVariantsPreview'))
+const CustomizableCardPreview = lazy(() => import('./ui/CustomizableCardPreview'))
 
 interface GalleryProps {
   theme: Theme
@@ -142,7 +150,6 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
   const previews: Record<ComponentId, ReactNode> = {
     theme: <ThemeSwitchPreview theme={theme} onToggleTheme={onToggleTheme} />,
     tasks: <TaskListPreview />,
-    clock: <DigitalClockPreview />,
     palette: <AccentControlsPreview />,
     timer: <CountdownTimerPreview />,
     counter: <CharacterCounterPreview />,
@@ -169,19 +176,10 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
     progress: <ProgressStepperPreview />,
     inbox: <NotificationInboxPreview />,
     pricing: <PricingTogglePreview />,
-    dice: <DiceRollerPreview />,
-    palindrome: <PalindromeCheckerPreview />,
     kanban: <KanbanBoardPreview />,
-    quote: <QuoteCardPreview />,
-    calculator: <CalculatorPreview />,
-    tip: <TipCalculatorPreview />,
     carousel: <ImageCarouselPreview />,
     accordion: <AccordionPreview />,
-    cart: <CartControlPreview />,
     navigation: <SlidingNavigationPreview />,
-    memory: <MemoryGamePreview />,
-    mood: <MoodTrackerPreview />,
-    books: <BookLibraryPreview />,
     markdown: <MarkdownPreview />,
     kit: <CoreUIKitPreview />,
     signup: <SignupFormPreview />,
@@ -229,6 +227,24 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
     'motion-typewriter': <MotionShowcasePreview effect="typewriter" />,
     'motion-tabs': <MotionShowcasePreview effect="animated-tabs" />,
     'motion-confetti': <MotionShowcasePreview effect="confetti-burst" />,
+    'payment': <PaymentPagePreview />,
+    'qr-code': <QrCodePreview />,
+    'timeline': <TimelinePreview />,
+    'tags': <TagInputPreview />,
+    'keyboard': <KeyboardDemoPreview />,
+    'analog-clock': <AnalogClockPreview />,
+    'typing-test': <TypingTestPreview />,
+    'interactive-image': <InteractiveImagePreview />,
+    'cta-banner': <CtaBannerPreview />,
+    'feature-columns': <FeatureColumnsPreview />,
+    'split-flap': <SplitFlapPreview />,
+    'flipping-board': <TextFlippingBoardPreview />,
+    'loader': <LoaderPreview />,
+    'scratch-card': <ScratchCardPreview />,
+    'rating': <RatingPreview />,
+    'badges': <BadgePreview />,
+    'navbar-variants': <NavbarVariantsPreview />,
+    'customizable-card': <CustomizableCardPreview />,
   }
   const sourcePath = `./ui/${previewFiles[activeId]}`
   const sourceText = source?.id === activeId

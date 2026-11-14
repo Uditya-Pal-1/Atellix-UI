@@ -113,7 +113,7 @@ export default function ReviewsSection() {
 
   return (
     <section
-      className="relative overflow-hidden border-y border-white/[.07] bg-zinc-950 py-20 sm:py-28"
+      className="reviews-band relative overflow-hidden border-y border-white/[.07] bg-zinc-950 py-20 sm:py-28"
       aria-labelledby="community-title"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(251,146,60,.08),transparent_35%)]" />
