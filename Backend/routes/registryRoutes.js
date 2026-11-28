@@ -8,3 +8,6 @@ router.get('/:name', getComponent)
 
 export default router
 
+
+import { trackComponent } from '../controllers/registryController.js'
+router.post('/:name/track', trackComponent)

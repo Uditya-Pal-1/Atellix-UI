@@ -1,0 +1,1942 @@
+[
+  {
+    "name": "theme",
+    "slug": "theme",
+    "title": "Theme switch",
+    "category": "Foundation",
+    "summary": "Switch between dark and light appearances.",
+    "description": "Switch between dark and light appearances.",
+    "previewFile": "ThemeSwitchPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "tasks",
+    "slug": "tasks",
+    "title": "Task list",
+    "category": "Productivity",
+    "summary": "Add tasks and mark work complete.",
+    "description": "Add tasks and mark work complete.",
+    "previewFile": "TaskListPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "palette",
+    "slug": "palette",
+    "title": "Color controls",
+    "category": "Foundation",
+    "summary": "Adjust orange accents and preview surfaces.",
+    "description": "Adjust orange accents and preview surfaces.",
+    "previewFile": "AccentControlsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "timer",
+    "slug": "timer",
+    "title": "Countdown timer",
+    "category": "Utilities",
+    "summary": "Start, pause, and reset a focus timer.",
+    "description": "Start, pause, and reset a focus timer.",
+    "previewFile": "CountdownTimerPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "counter",
+    "slug": "counter",
+    "title": "Character counter",
+    "category": "Inputs",
+    "summary": "Write within a character limit.",
+    "description": "Write within a character limit.",
+    "previewFile": "CharacterCounterPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "contact",
+    "slug": "contact",
+    "title": "Contact form",
+    "category": "Forms",
+    "summary": "A validated project inquiry form with clear field states.",
+    "description": "A validated project inquiry form with clear field states.",
+    "previewFile": "ContactFormPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "slider",
+    "slug": "slider",
+    "title": "Design sliders",
+    "category": "Inputs",
+    "summary": "Tune radius and spacing with accessible range controls.",
+    "description": "Tune radius and spacing with accessible range controls.",
+    "previewFile": "DesignSliderPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "scroller",
+    "slug": "scroller",
+    "title": "Content scroller",
+    "category": "Interaction",
+    "summary": "Browse snap-aligned cards with touch and button controls.",
+    "description": "Browse snap-aligned cards with touch and button controls.",
+    "previewFile": "ContentScrollerPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "wizard",
+    "slug": "wizard",
+    "title": "Multi-step form",
+    "category": "Forms",
+    "summary": "Guide users through validated account and project steps.",
+    "description": "Guide users through validated account and project steps.",
+    "previewFile": "WizardFormPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "password",
+    "slug": "password",
+    "title": "Password strength",
+    "category": "Security",
+    "summary": "Give immediate password-composition feedback.",
+    "description": "Give immediate password-composition feedback.",
+    "previewFile": "PasswordStrengthPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "otp",
+    "slug": "otp",
+    "title": "Verification code",
+    "category": "Security",
+    "summary": "Accept an accessible six-digit one-time code.",
+    "description": "Accept an accessible six-digit one-time code.",
+    "previewFile": "OtpInputPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "files",
+    "slug": "files",
+    "title": "File dropzone",
+    "category": "Inputs",
+    "summary": "Drag in files, validate sizes, and remove attachments.",
+    "description": "Drag in files, validate sizes, and remove attachments.",
+    "previewFile": "FileDropzonePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "date-range",
+    "slug": "date-range",
+    "title": "Date range picker",
+    "category": "Inputs",
+    "summary": "Choose a valid date range and calculate its duration.",
+    "description": "Choose a valid date range and calculate its duration.",
+    "previewFile": "DateRangePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "search-select",
+    "slug": "search-select",
+    "title": "Searchable select",
+    "category": "Inputs",
+    "summary": "Filter and choose an option from a compact combobox.",
+    "description": "Filter and choose an option from a compact combobox.",
+    "previewFile": "SearchSelectPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "data-table",
+    "slug": "data-table",
+    "title": "Sortable data table",
+    "category": "Data",
+    "summary": "Search and sort accessible component data.",
+    "description": "Search and sort accessible component data.",
+    "previewFile": "DataTablePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "pagination",
+    "slug": "pagination",
+    "title": "Pagination",
+    "category": "Navigation",
+    "summary": "Navigate a paginated list with current-page semantics.",
+    "description": "Navigate a paginated list with current-page semantics.",
+    "previewFile": "PaginationPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "toasts",
+    "slug": "toasts",
+    "title": "Toast notifications",
+    "category": "Feedback",
+    "summary": "Announce, auto-dismiss, and manually close toasts.",
+    "description": "Announce, auto-dismiss, and manually close toasts.",
+    "previewFile": "ToastCenterPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "dialog",
+    "slug": "dialog",
+    "title": "Confirmation dialog",
+    "category": "Overlays",
+    "summary": "Confirm an action with Escape and backdrop dismissal.",
+    "description": "Confirm an action with Escape and backdrop dismissal.",
+    "previewFile": "ConfirmDialogPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "tabs",
+    "slug": "tabs",
+    "title": "Accessible tabs",
+    "category": "Navigation",
+    "summary": "Switch panels with tab semantics and arrow-key support.",
+    "description": "Switch panels with tab semantics and arrow-key support.",
+    "previewFile": "AccessibleTabsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "commands",
+    "slug": "commands",
+    "title": "Command palette",
+    "category": "Navigation",
+    "summary": "Search commands with a Ctrl/⌘ K shortcut.",
+    "description": "Search commands with a Ctrl/⌘ K shortcut.",
+    "previewFile": "CommandPalettePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "breadcrumbs",
+    "slug": "breadcrumbs",
+    "title": "Breadcrumbs",
+    "category": "Navigation",
+    "summary": "Show hierarchy and navigate to an ancestor.",
+    "description": "Show hierarchy and navigate to an ancestor.",
+    "previewFile": "BreadcrumbsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "tooltip",
+    "slug": "tooltip",
+    "title": "Accessible tooltip",
+    "category": "Feedback",
+    "summary": "Reveal help text on pointer hover and keyboard focus.",
+    "description": "Reveal help text on pointer hover and keyboard focus.",
+    "previewFile": "TooltipPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "segmented",
+    "slug": "segmented",
+    "title": "Segmented control",
+    "category": "Inputs",
+    "summary": "Choose a single chart interval from grouped options.",
+    "description": "Choose a single chart interval from grouped options.",
+    "previewFile": "SegmentedControlPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "switch",
+    "slug": "switch",
+    "title": "Settings switch",
+    "category": "Inputs",
+    "summary": "Toggle a setting with native switch semantics.",
+    "description": "Toggle a setting with native switch semantics.",
+    "previewFile": "SwitchControlPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "contrast",
+    "slug": "contrast",
+    "title": "Contrast checker",
+    "category": "Design tools",
+    "summary": "Check text colors against WCAG contrast thresholds.",
+    "description": "Check text colors against WCAG contrast thresholds.",
+    "previewFile": "ContrastCheckerPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "progress",
+    "slug": "progress",
+    "title": "Progress stepper",
+    "category": "Feedback",
+    "summary": "Show and update progress through project stages.",
+    "description": "Show and update progress through project stages.",
+    "previewFile": "ProgressStepperPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "inbox",
+    "slug": "inbox",
+    "title": "Notification inbox",
+    "category": "Productivity",
+    "summary": "Track unread items and mark notifications read.",
+    "description": "Track unread items and mark notifications read.",
+    "previewFile": "NotificationInboxPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "pricing",
+    "slug": "pricing",
+    "title": "Pricing toggle",
+    "category": "Commerce",
+    "summary": "Compare monthly and annual pricing instantly.",
+    "description": "Compare monthly and annual pricing instantly.",
+    "previewFile": "PricingTogglePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "kanban",
+    "slug": "kanban",
+    "title": "Kanban board",
+    "category": "Productivity",
+    "summary": "Move a task through a three-stage workflow.",
+    "description": "Move a task through a three-stage workflow.",
+    "previewFile": "KanbanBoardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "carousel",
+    "slug": "carousel",
+    "title": "Image carousel",
+    "category": "Interaction",
+    "summary": "Browse three abstract visual panels.",
+    "description": "Browse three abstract visual panels.",
+    "previewFile": "ImageCarouselPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "accordion",
+    "slug": "accordion",
+    "title": "Accordion",
+    "category": "Interaction",
+    "summary": "Expand and collapse supporting content.",
+    "description": "Expand and collapse supporting content.",
+    "previewFile": "AccordionPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "navigation",
+    "slug": "navigation",
+    "title": "Sliding navigation",
+    "category": "Interaction",
+    "summary": "Open a compact navigation drawer.",
+    "description": "Open a compact navigation drawer.",
+    "previewFile": "SlidingNavigationPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "markdown",
+    "slug": "markdown",
+    "title": "Markdown preview",
+    "category": "Inputs",
+    "summary": "Edit text and preview basic Markdown.",
+    "description": "Edit text and preview basic Markdown.",
+    "previewFile": "MarkdownPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "kit",
+    "slug": "kit",
+    "title": "Core UI kit",
+    "category": "Foundation",
+    "summary": "Compare the library’s button and surface styles.",
+    "description": "Compare the library’s button and surface styles.",
+    "previewFile": "CoreUIKitPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "signup",
+    "slug": "signup",
+    "title": "Signup form",
+    "category": "Inputs",
+    "summary": "A compact email form with native validation.",
+    "description": "A compact email form with native validation.",
+    "previewFile": "SignupFormPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "navbar-layout",
+    "slug": "navbar-layout",
+    "title": "Portfolio navbar",
+    "category": "Navigation",
+    "summary": "A responsive site header with a clear primary action.",
+    "description": "A responsive site header with a clear primary action.",
+    "previewFile": "NavBarLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "footer-layout",
+    "slug": "footer-layout",
+    "title": "Product footer",
+    "category": "Layout",
+    "summary": "A structured footer with grouped links and contact action.",
+    "description": "A structured footer with grouped links and contact action.",
+    "previewFile": "FooterLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "bento-layout",
+    "slug": "bento-layout",
+    "title": "Bento layout",
+    "category": "Layout",
+    "summary": "An asymmetric grid for product features and highlights.",
+    "description": "An asymmetric grid for product features and highlights.",
+    "previewFile": "BentoLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "hero-layout",
+    "slug": "hero-layout",
+    "title": "Editorial hero",
+    "category": "Landing pages",
+    "summary": "A focused landing hero with a clear call to action.",
+    "description": "A focused landing hero with a clear call to action.",
+    "previewFile": "HeroLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "hamburger-menu",
+    "slug": "hamburger-menu",
+    "title": "Hamburger menu",
+    "category": "Navigation",
+    "summary": "An accessible compact menu with open and close states.",
+    "description": "An accessible compact menu with open and close states.",
+    "previewFile": "HamburgerMenuPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "split-hero",
+    "slug": "split-hero",
+    "title": "Split hero",
+    "category": "Landing pages",
+    "summary": "Pair a concise story with an expressive visual panel.",
+    "description": "Pair a concise story with an expressive visual panel.",
+    "previewFile": "SplitHeroPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "dashboard-layout",
+    "slug": "dashboard-layout",
+    "title": "Dashboard layout",
+    "category": "Layout",
+    "summary": "Arrange workspace navigation, metrics, and activity.",
+    "description": "Arrange workspace navigation, metrics, and activity.",
+    "previewFile": "DashboardLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "feature-grid",
+    "slug": "feature-grid",
+    "title": "Feature grid",
+    "category": "Landing pages",
+    "summary": "Present product principles in a responsive card grid.",
+    "description": "Present product principles in a responsive card grid.",
+    "previewFile": "FeatureGridPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "testimonial-layout",
+    "slug": "testimonial-layout",
+    "title": "Testimonial carousel",
+    "category": "Content",
+    "summary": "Browse attributed quotes with previous and next controls.",
+    "description": "Browse attributed quotes with previous and next controls.",
+    "previewFile": "TestimonialLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "profile-layout",
+    "slug": "profile-layout",
+    "title": "Profile card",
+    "category": "Content",
+    "summary": "Show a creator profile with a follow interaction.",
+    "description": "Show a creator profile with a follow interaction.",
+    "previewFile": "ProfileCardLayoutPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "stats",
+    "slug": "stats",
+    "title": "Analytics stats",
+    "category": "Data",
+    "summary": "DaisyUI-inspired metrics grid with trend badges and time range filters.",
+    "description": "DaisyUI-inspired metrics grid with trend badges and time range filters.",
+    "previewFile": "StatsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "app-card",
+    "slug": "app-card",
+    "title": "Application card",
+    "category": "Layout",
+    "summary": "SaaS project card with avatars, progress bar, and action triggers.",
+    "description": "SaaS project card with avatars, progress bar, and action triggers.",
+    "previewFile": "AppCardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "dropzone",
+    "slug": "dropzone",
+    "title": "Advanced dropzone",
+    "category": "Inputs",
+    "summary": "Multi-file drag-and-drop zone with type preview, progress, and remove buttons.",
+    "description": "Multi-file drag-and-drop zone with type preview, progress, and remove buttons.",
+    "previewFile": "AdvancedDropzonePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "advanced-table",
+    "slug": "advanced-table",
+    "title": "Selectable data table",
+    "category": "Data",
+    "summary": "Responsive table with row checkboxes, sorting, and pagination controls.",
+    "description": "Responsive table with row checkboxes, sorting, and pagination controls.",
+    "previewFile": "AdvancedTablePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "drag-drop",
+    "slug": "drag-drop",
+    "title": "Drag & drop board",
+    "category": "Productivity",
+    "summary": "Interactive workflow columns with smooth Framer Motion layout transitions.",
+    "description": "Interactive workflow columns with smooth Framer Motion layout transitions.",
+    "previewFile": "DragDropBoardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "modern-carousel",
+    "slug": "modern-carousel",
+    "title": "Slide carousel",
+    "category": "Interaction",
+    "summary": "Animated card slider with dot indicators, arrow navigation, and autoplay.",
+    "description": "Animated card slider with dot indicators, arrow navigation, and autoplay.",
+    "previewFile": "ModernCarouselPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "glass-navbar",
+    "slug": "glass-navbar",
+    "title": "Glass navbar",
+    "category": "Navigation",
+    "summary": "Glassmorphic responsive navbar with dropdown menus and mobile drawer.",
+    "description": "Glassmorphic responsive navbar with dropdown menus and mobile drawer.",
+    "previewFile": "GlassNavbarPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "page-header",
+    "slug": "page-header",
+    "title": "Enterprise page header",
+    "category": "Layout",
+    "summary": "SaaS page header with breadcrumbs, action bar, and status pill.",
+    "description": "SaaS page header with breadcrumbs, action bar, and status pill.",
+    "previewFile": "PageHeaderPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "comprehensive-footer",
+    "slug": "comprehensive-footer",
+    "title": "Multi-column footer",
+    "category": "Layout",
+    "summary": "Comprehensive footer with newsletter signup, link groups, and social icons.",
+    "description": "Comprehensive footer with newsletter signup, link groups, and social icons.",
+    "previewFile": "ComprehensiveFooterPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "responsive-grid",
+    "slug": "responsive-grid",
+    "title": "Responsive bento grid",
+    "category": "Landing pages",
+    "summary": "Asymmetric feature grid with metrics and interactive glow states.",
+    "description": "Asymmetric feature grid with metrics and interactive glow states.",
+    "previewFile": "ResponsiveMetricGridPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "user-info",
+    "slug": "user-info",
+    "title": "User profile card",
+    "category": "Content",
+    "summary": "Profile avatar with live online status, follower metrics, and social pills.",
+    "description": "Profile avatar with live online status, follower metrics, and social pills.",
+    "previewFile": "UserInfoCardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "interactive-controls",
+    "slug": "interactive-controls",
+    "title": "Interactive controls",
+    "category": "Inputs",
+    "summary": "Stepped range slider, icon toggle switch, and button loading states.",
+    "description": "Stepped range slider, icon toggle switch, and button loading states.",
+    "previewFile": "InteractiveControlsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "image-bento",
+    "slug": "image-bento",
+    "title": "Image bento",
+    "category": "Layout",
+    "summary": "A photo-led asymmetric grid with responsive crops and hover details.",
+    "description": "A photo-led asymmetric grid with responsive crops and hover details.",
+    "previewFile": "ImageBentoPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "beam-card",
+    "slug": "beam-card",
+    "title": "Border beam card",
+    "category": "Feedback",
+    "summary": "A subtle animated highlight for a clear status and primary action.",
+    "description": "A subtle animated highlight for a clear status and primary action.",
+    "previewFile": "BorderBeamCardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-shimmer-button",
+    "slug": "motion-shimmer-button",
+    "title": "Shimmer button",
+    "category": "Animation",
+    "summary": "A focused action with a moving light sweep and reduced-motion fallback.",
+    "description": "A focused action with a moving light sweep and reduced-motion fallback.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-glow-card",
+    "slug": "motion-glow-card",
+    "title": "Cursor glow card",
+    "category": "Animation",
+    "summary": "A soft hover lift with warm atmospheric lighting.",
+    "description": "A soft hover lift with warm atmospheric lighting.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-text-reveal",
+    "slug": "motion-text-reveal",
+    "title": "Text reveal",
+    "category": "Animation",
+    "summary": "Bring a short heading into view with a calm spring.",
+    "description": "Bring a short heading into view with a calm spring.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-spotlight",
+    "slug": "motion-spotlight",
+    "title": "Spotlight card",
+    "category": "Animation",
+    "summary": "Focus attention with a warm border and entrance.",
+    "description": "Focus attention with a warm border and entrance.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-magnetic-button",
+    "slug": "motion-magnetic-button",
+    "title": "Magnetic button",
+    "category": "Animation",
+    "summary": "A small directional pull that responds to hover.",
+    "description": "A small directional pull that responds to hover.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-tilt-card",
+    "slug": "motion-tilt-card",
+    "title": "3D tilt card",
+    "category": "Animation",
+    "summary": "Add a restrained perspective shift to a card.",
+    "description": "Add a restrained perspective shift to a card.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-parallax-stack",
+    "slug": "motion-parallax-stack",
+    "title": "Parallax stack",
+    "category": "Animation",
+    "summary": "Layer panels with gentle opposing movement.",
+    "description": "Layer panels with gentle opposing movement.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-gradient-border",
+    "slug": "motion-gradient-border",
+    "title": "Gradient border",
+    "category": "Animation",
+    "summary": "Frame a surface with a vivid multicolor edge.",
+    "description": "Frame a surface with a vivid multicolor edge.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-orbit-icons",
+    "slug": "motion-orbit-icons",
+    "title": "Orbiting marks",
+    "category": "Animation",
+    "summary": "Circle an accent mark around a quiet center.",
+    "description": "Circle an accent mark around a quiet center.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-marquee",
+    "slug": "motion-marquee",
+    "title": "Marquee strip",
+    "category": "Animation",
+    "summary": "Scroll a seamless line of short product messages.",
+    "description": "Scroll a seamless line of short product messages.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-blur-fade",
+    "slug": "motion-blur-fade",
+    "title": "Blur fade",
+    "category": "Animation",
+    "summary": "Fade a message into focus without shifting the layout.",
+    "description": "Fade a message into focus without shifting the layout.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-spring-badge",
+    "slug": "motion-spring-badge",
+    "title": "Spring badge",
+    "category": "Animation",
+    "summary": "Give a status indicator a light, periodic bounce.",
+    "description": "Give a status indicator a light, periodic bounce.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-ripple-button",
+    "slug": "motion-ripple-button",
+    "title": "Ripple button",
+    "category": "Animation",
+    "summary": "Use press feedback to make an action feel tactile.",
+    "description": "Use press feedback to make an action feel tactile.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-floating-dock",
+    "slug": "motion-floating-dock",
+    "title": "Floating dock",
+    "category": "Animation",
+    "summary": "Lift dock actions as users move across the group.",
+    "description": "Lift dock actions as users move across the group.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-beam-path",
+    "slug": "motion-beam-path",
+    "title": "Beam path",
+    "category": "Animation",
+    "summary": "Trace a glowing point along a progress path.",
+    "description": "Trace a glowing point along a progress path.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-skeleton",
+    "slug": "motion-skeleton",
+    "title": "Skeleton shimmer",
+    "category": "Animation",
+    "summary": "Show loading structure with a low contrast pulse.",
+    "description": "Show loading structure with a low contrast pulse.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-counter",
+    "slug": "motion-counter",
+    "title": "Count up",
+    "category": "Animation",
+    "summary": "Animate a number change when the user increments it.",
+    "description": "Animate a number change when the user increments it.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-typewriter",
+    "slug": "motion-typewriter",
+    "title": "Typewriter",
+    "category": "Animation",
+    "summary": "Reveal a short line with a character-width mask.",
+    "description": "Reveal a short line with a character-width mask.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-tabs",
+    "slug": "motion-tabs",
+    "title": "Animated tabs",
+    "category": "Animation",
+    "summary": "Switch the selected state in a compact segmented group.",
+    "description": "Switch the selected state in a compact segmented group.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "motion-confetti",
+    "slug": "motion-confetti",
+    "title": "Confetti burst",
+    "category": "Animation",
+    "summary": "Celebrate an action with a small, reduced-motion-aware burst.",
+    "description": "Celebrate an action with a small, reduced-motion-aware burst.",
+    "previewFile": "MotionShowcasePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "payment",
+    "slug": "payment",
+    "title": "Checkout card",
+    "category": "Commerce",
+    "summary": "A compact payment form with card fields and a pay action.",
+    "description": "A compact payment form with card fields and a pay action.",
+    "previewFile": "PaymentPagePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "qr-code",
+    "slug": "qr-code",
+    "title": "QR code card",
+    "category": "Widgets",
+    "summary": "A scannable QR preview with a copy-link action.",
+    "description": "A scannable QR preview with a copy-link action.",
+    "previewFile": "QrCodePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "timeline",
+    "slug": "timeline",
+    "title": "Activity timeline",
+    "category": "Content",
+    "summary": "Step through project milestones with state markers.",
+    "description": "Step through project milestones with state markers.",
+    "previewFile": "TimelinePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "tags",
+    "slug": "tags",
+    "title": "Tag input",
+    "category": "Inputs",
+    "summary": "Add and remove topic chips with keyboard support.",
+    "description": "Add and remove topic chips with keyboard support.",
+    "previewFile": "TagInputPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "keyboard",
+    "slug": "keyboard",
+    "title": "Keyboard demo",
+    "category": "Interaction",
+    "summary": "An animated mechanical keyboard that lights keys as you type.",
+    "description": "An animated mechanical keyboard that lights keys as you type.",
+    "previewFile": "KeyboardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "analog-clock",
+    "slug": "analog-clock",
+    "title": "Analog clock",
+    "category": "Utilities",
+    "summary": "A live SVG clock with smooth sweeping hands.",
+    "description": "A live SVG clock with smooth sweeping hands.",
+    "previewFile": "AnalogClockPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "typing-test",
+    "slug": "typing-test",
+    "title": "Typing speed test",
+    "category": "Utilities",
+    "summary": "A 30-second WPM test with live character feedback.",
+    "description": "A 30-second WPM test with live character feedback.",
+    "previewFile": "TypingTestPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "interactive-image",
+    "slug": "interactive-image",
+    "title": "Interactive image",
+    "category": "Interaction",
+    "summary": "Tilt, RGB-split, and displacement on pointer move.",
+    "description": "Tilt, RGB-split, and displacement on pointer move.",
+    "previewFile": "InteractiveImagePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "cta-banner",
+    "slug": "cta-banner",
+    "title": "CTA banner",
+    "category": "Landing pages",
+    "summary": "A dark gradient call-to-action band with dual actions.",
+    "description": "A dark gradient call-to-action band with dual actions.",
+    "previewFile": "CtaBannerPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "feature-columns",
+    "slug": "feature-columns",
+    "title": "Feature columns",
+    "category": "Landing pages",
+    "summary": "A responsive div grid of icon feature cards.",
+    "description": "A responsive div grid of icon feature cards.",
+    "previewFile": "FeatureColumnsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "split-flap",
+    "slug": "split-flap",
+    "title": "Split-flap display",
+    "category": "Widgets",
+    "summary": "A Vestaboard-style flip board that cycles character messages.",
+    "description": "A Vestaboard-style flip board that cycles character messages.",
+    "previewFile": "SplitFlapPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "flipping-board",
+    "slug": "flipping-board",
+    "title": "Text flipping board",
+    "category": "Widgets",
+    "summary": "An airport-split-flap board with cascading character flips.",
+    "description": "An airport-split-flap board with cascading character flips.",
+    "previewFile": "TextFlippingBoardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "loader",
+    "slug": "loader",
+    "title": "Loading indicators",
+    "category": "Feedback",
+    "summary": "Spinner ring, bouncing dots, and equalizer bars.",
+    "description": "Spinner ring, bouncing dots, and equalizer bars.",
+    "previewFile": "LoaderPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "scratch-card",
+    "slug": "scratch-card",
+    "title": "Scratch card",
+    "category": "Widgets",
+    "summary": "Scratch foil to reveal a prize — canvas-powered.",
+    "description": "Scratch foil to reveal a prize — canvas-powered.",
+    "previewFile": "ScratchCardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "rating",
+    "slug": "rating",
+    "title": "Star rating",
+    "category": "Feedback",
+    "summary": "Interactive 5-star rating with hover states.",
+    "description": "Interactive 5-star rating with hover states.",
+    "previewFile": "RatingPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "badges",
+    "slug": "badges",
+    "title": "Badge set",
+    "category": "Foundation",
+    "summary": "Accent, solid, outline, status, and count badges.",
+    "description": "Accent, solid, outline, status, and count badges.",
+    "previewFile": "BadgePreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "navbar-variants",
+    "slug": "navbar-variants",
+    "title": "Navbar patterns",
+    "category": "Navigation",
+    "summary": "Glass, solid, underline, and pill navigation bars.",
+    "description": "Glass, solid, underline, and pill navigation bars.",
+    "previewFile": "NavbarVariantsPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  },
+  {
+    "name": "customizable-card",
+    "slug": "customizable-card",
+    "title": "Customizable card",
+    "category": "Foundation",
+    "summary": "Edit title, accent, radius, and glow live — props generate in real time.",
+    "description": "Edit title, accent, radius, and glow live — props generate in real time.",
+    "previewFile": "CustomizableCardPreview.tsx",
+    "tier": 2,
+    "dependencies": [
+      "react",
+      "clsx"
+    ],
+    "tokens": [
+      "--accent",
+      "--panel",
+      "--line",
+      "--text"
+    ]
+  }
+]

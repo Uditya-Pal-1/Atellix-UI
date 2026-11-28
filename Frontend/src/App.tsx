@@ -22,6 +22,11 @@ const Playground = lazy(() => import('./components/Playground'))
 const SystemPage = lazy(() => import('./components/SystemPage'))
 const AuthPage = lazy(() => import('./components/AuthPage'))
 const AdminPage = lazy(() => import('./components/AdminPage'))
+const AccountPage = lazy(() => import('./components/AccountPage'))
+const LegalPage = lazy(() => import('./components/LegalPage'))
+const ChangelogPage = lazy(() => import('./components/ChangelogPage'))
+const ResetPasswordPage = lazy(() => import('./components/ResetPasswordPage'))
+import BackHomeLink from './components/BackHomeLink'
 
 const categoryMarqueeItems = [
   { category: 'Foundation', icon: <Layers size={15} /> },
@@ -58,6 +63,8 @@ function App() {
   const [accentColor, setAccentColor] = useState('#ff8a3d')
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
+  const [me, setMe] = useState<{ name: string; email: string; avatarUrl: string; role: string } | null>(null)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
   const [page, setPage] = useState<string>(() => {
     const path = window.location.pathname.replace(/\/+$/, '')
     return path ? path.slice(1) : 'home'
@@ -79,6 +86,13 @@ function App() {
       `${item.name} ${item.category} ${item.summary}`.toLowerCase().includes(normalizedSearchQuery),
     )
     .slice(0, 6)
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/account/me`, { credentials: 'include' })
+      .then((r) => r.json())
+      .then((j) => { setMe(j.success ? j.user : null) })
+      .catch(() => setMe(null))
+  }, [page])
 
   useEffect(() => {
     const handleSearchShortcut = (event: KeyboardEvent) => {
@@ -149,6 +163,12 @@ function App() {
       login: 'Sign in — AtellixUI',
       register: 'Create account — AtellixUI',
       admin: 'Admin — AtellixUI',
+      account: 'My account — AtellixUI',
+      privacy: 'Privacy Policy — AtellixUI',
+      terms: 'Terms of Service — AtellixUI',
+      refund: 'Refund Policy — AtellixUI',
+      changelog: 'Changelog — AtellixUI',
+      'reset-password': 'Reset password — AtellixUI',
     }
     const readablePage = page.startsWith('blog/') ? 'Journal' : page.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
     document.title = titles[page] ?? (page === 'home' ? 'AtellixUI — Thoughtful React Components' : `${readablePage} — AtellixUI`)
@@ -240,6 +260,14 @@ function App() {
     setSelectedComponent(componentId)
     window.scrollTo({ top: 0, behavior: 'instant' })
     setMobileNavOpen(false)
+  }
+
+  const signOut = async () => {
+    try {
+      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/account/logout`, { method: 'POST', credentials: 'include' })
+    } catch { /* ignore */ }
+    setMe(null)
+    setUserMenuOpen(false)
   }
 
   const navigateToPage = (path: string) => {
@@ -352,6 +380,9 @@ function App() {
           <li className="mobile-nav-cta">
             <a href="/playground" onClick={(event) => { event.preventDefault(); navigateToPage('/playground') }}>Open playground <span aria-hidden="true">↗</span></a>
           </li>
+          <li className="mobile-nav-cta">
+            <a className="mobile-nav-auth" href="/login" onClick={(event) => { event.preventDefault(); navigateToPage('/login') }}>{me ? 'My account' : 'Sign in / Sign up'}</a>
+          </li>
         </ul>
 
         <button
@@ -420,13 +451,40 @@ function App() {
           <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </button>
 
-        <a className="nav-cta" href="/playground" onClick={(event) => {
-          event.preventDefault()
-          navigateToPage('/playground')
-        }}>
-          <span>Open playground</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        {me ? (
+          <div className="nav-user-menu">
+            <button
+              type="button"
+              className="nav-account nav-account-btn"
+              aria-label="Account menu"
+              aria-expanded={userMenuOpen}
+              aria-haspopup="menu"
+              onClick={() => setUserMenuOpen((o) => !o)}
+            >
+              {me.avatarUrl
+                ? <img src={me.avatarUrl} alt="" />
+                : <span className="nav-account-initial" aria-hidden="true">{me.name[0]}</span>}
+            </button>
+            {userMenuOpen && (
+              <div className="nav-user-dropdown" role="menu">
+                <div className="nav-user-head">
+                  <strong>{me.name}</strong>
+                  <small>{me.email}</small>
+                </div>
+                <button type="button" role="menuitem" onClick={() => { setUserMenuOpen(false); navigateToPage('/account') }}>My account</button>
+                {me.role === 'admin' && <button type="button" role="menuitem" onClick={() => { setUserMenuOpen(false); navigateToPage('/admin') }}>Admin console</button>}
+                <button type="button" role="menuitem" className="nav-user-logout" onClick={signOut}>Sign out</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <a className="nav-signin" href="/login" onClick={(event) => {
+            event.preventDefault()
+            navigateToPage('/login')
+          }}>
+            <span>Sign in / Sign up</span>
+          </a>
+        )}
       </nav>
 
       {quickSearchOpen && (
@@ -502,7 +560,7 @@ function App() {
           {page === 'themes' ? (
             <section className="section-block themes-page">
               <div className="wrap">
-                <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); navigateToPage('/') }}>← Back to AtellixUI</a>
+                <BackHomeLink onClick={(event) => { event.preventDefault(); navigateToPage('/') }} />
                 <span className="eyebrow">THEME COLLECTION</span>
                 <h1>Set the tone.<br /><em>Make it yours.</em></h1>
                 <p className="lead">
@@ -537,10 +595,7 @@ function App() {
           ) : page === 'components' ? (
             <section className="section-block components-page">
             <div className="wrap">
-              <a className="components-back-link" href="/" onClick={(event) => {
-                event.preventDefault()
-                navigateToPage('/')
-              }}>← Back to AtellixUI</a>
+              <BackHomeLink onClick={(event) => { event.preventDefault(); navigateToPage('/') }} />
               <span className="eyebrow">THE COMPONENT LIBRARY</span>
               <h1>Thoughtful building blocks.<br /><em>Ready for your next idea.</em></h1>
               <p className="lead">
@@ -560,7 +615,7 @@ function App() {
         ) : page === 'playground' ? (
           <section className="section-block playground-page">
             <div className="wrap">
-              <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); navigateToPage('/') }}>← Back to AtellixUI</a>
+              <BackHomeLink onClick={(event) => { event.preventDefault(); navigateToPage('/') }} />
               <span className="eyebrow">THE INTERACTIVE WORKSPACE</span>
               <h1>Make it yours.<br /><em>See it come together.</em></h1>
               <p className="lead">
@@ -577,11 +632,17 @@ function App() {
         ) : page === 'contact' ? (
           <ContactPage />
 
-        ) : page === 'login' || page === 'register' ? (
-          <AuthPage onNavigate={navigateToPage} />
+        ) : page === 'changelog' ? (
+          <ChangelogPage />
+        ) : page === 'privacy' || page === 'terms' || page === 'refund' ? (
+          <LegalPage kind={page as 'privacy' | 'terms' | 'refund'} />
+        ) : page === 'reset-password' ? (
+          <ResetPasswordPage />
+        ) : page === 'login' || page === 'register' || page === 'account' ? (
+          page === 'account' ? <AccountPage /> : <AuthPage onNavigate={navigateToPage} />
 
         ) : page === 'admin' ? (
-          <AdminPage onNavigate={navigateToPage} />
+          <AdminPage />
 
         ) : page === 'system' ? (
           <SystemPage
@@ -597,7 +658,7 @@ function App() {
         ) : page === 'about' ? (
           <section className="section-block about-page">
             <div className="wrap">
-              <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); navigateToPage('/') }}>← Back to AtellixUI</a>
+              <BackHomeLink onClick={(event) => { event.preventDefault(); navigateToPage('/') }} />
               <span className="eyebrow">THE PERSON BEHIND THE SYSTEM</span>
               <h1>Built with curiosity.<br /><em>Designed for real work.</em></h1>
               <p className="lead">AtellixUI is an independent React component system built around thoughtful design, practical copy-paste code, and intentional motion.</p>
@@ -633,7 +694,7 @@ function App() {
         ) : page !== 'home' ? (
           <section className="section-block">
             <div className="wrap">
-              <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); navigateToPage('/') }}>← Back to AtellixUI</a>
+              <BackHomeLink onClick={(event) => { event.preventDefault(); navigateToPage('/') }} />
               <span className="eyebrow">404</span>
               <h1>That page has moved.</h1>
               <p className="lead">The page you're looking for isn't part of the AtellixUI component library.</p>

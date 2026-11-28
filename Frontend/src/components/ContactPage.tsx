@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowUpRight, Bug, Mail, MessageSquareHeart, Send } from 'lucide-react'
+import BackHomeLink from './BackHomeLink'
 
 const MAIL_TO = 'hello@atellixui.dev'
 
@@ -20,7 +21,7 @@ export default function ContactPage() {
   return (
     <section className="section-block docs-page">
       <div className="wrap">
-        <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); window.history.back() }}>← Back</a>
+        <BackHomeLink  />
         <span className="eyebrow"><Mail size={13} aria-hidden="true" /> CONTACT</span>
         <h1>Talk to the people building AtellixUI.</h1>
         <p className="lead">Found a bug, have an idea, or just want to say hello — pick a channel below. Messages open in your email client.</p>

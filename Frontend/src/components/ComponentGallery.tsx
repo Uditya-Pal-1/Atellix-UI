@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Search, X } from 'lucide-react'
 import type { Theme } from './ui/types'
-import { categoryList, components, featuredIds, previewFiles, type ComponentId } from '../data/componentCatalog'
+import { categoryList, components, componentLevel, componentTags, featuredIds, previewFiles, type ComponentId, type ComponentLevel } from '../data/componentCatalog'
 import MotionShowcasePreview from './ui/MotionShowcasePreview'
 
 const componentSources = import.meta.glob<string>('./ui/*Preview.tsx', {
@@ -97,6 +97,7 @@ interface GalleryProps {
 
 export default function ComponentGallery({ theme, onToggleTheme, mode, initialId, onNavigateToComponent }: GalleryProps) {
   const [category, setCategory] = useState<(typeof categoryList)[number]>('All')
+  const [level, setLevel] = useState<'All' | ComponentLevel>('All')
   const [query, setQuery] = useState('')
   const [activeId, setActiveId] = useState<ComponentId>(() =>
     components.find((component) => component.id === initialId)?.id ?? 'theme',
@@ -107,7 +108,8 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
   const normalizedQuery = query.trim().toLowerCase()
   const visible = components.filter((component) =>
     (category === 'All' || component.category === category)
-    && (!normalizedQuery || `${component.name} ${component.category} ${component.summary}`.toLowerCase().includes(normalizedQuery)),
+    && (level === 'All' || componentLevel(component.id) === level)
+    && (!normalizedQuery || `${component.name} ${component.category} ${component.summary} ${componentTags(component.id).join(' ')}`.toLowerCase().includes(normalizedQuery)),
   )
   useEffect(() => {
     let cancelled = false
@@ -128,6 +130,16 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
     }
   }, [active.id, active.name, activeId])
 
+  const track = useCallback((type: 'view' | 'download') => {
+    fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/registry/${activeId}/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type }),
+    }).catch(() => {})
+  }, [activeId])
+
+  useEffect(() => { track('view') }, [track])
+
   const copyComponent = async () => {
     const loadSource = componentSources[`./ui/${previewFiles[activeId]}`]
     if (!loadSource) {
@@ -139,6 +151,7 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
       const sourceText = await loadSource()
       setSource({ id: activeId, text: sourceText })
       await navigator.clipboard.writeText(sourceText)
+      track('download')
       setCopyStatus('Copied TSX')
       window.setTimeout(() => setCopyStatus(''), 1800)
     } catch (error) {
@@ -307,6 +320,17 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
               {item}
             </button>
           ))}
+          <select
+            className="component-level-filter"
+            value={level}
+            onChange={(e) => setLevel(e.target.value as 'All' | ComponentLevel)}
+            aria-label="Filter by complexity"
+          >
+            <option value="All">All levels</option>
+            <option value="basic">Basic</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
         </div>
       </div>
       <div className="component-layout">
@@ -341,9 +365,13 @@ export default function ComponentGallery({ theme, onToggleTheme, mode, initialId
               <h3>{active.name}</h3>
               <p>{active.summary}</p>
             </div>
-            <button type="button" className="component-copy-button" onClick={copyComponent} aria-label={`Copy ${active.name} React source`}>
-              {copyStatus || 'Copy source'}
-            </button>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <button type="button" className="component-copy-button" style={{ padding: '6px 12px', fontSize: '0.75rem' }} disabled={components.indexOf(active) <= 0} onClick={() => setActiveId(components[components.indexOf(active) - 1].id)} aria-label="Previous component">← Prev</button>
+              <button type="button" className="component-copy-button" style={{ padding: '6px 12px', fontSize: '0.75rem' }} disabled={components.indexOf(active) >= components.length - 1} onClick={() => setActiveId(components[components.indexOf(active) + 1].id)} aria-label="Next component">Next →</button>
+              <button type="button" className="component-copy-button" onClick={copyComponent} aria-label={`Copy ${active.name} React source`}>
+                {copyStatus || 'Copy source'}
+              </button>
+            </div>
           </div>
           <div className="component-preview-stage">
             <div className="component-preview-stage-heading">

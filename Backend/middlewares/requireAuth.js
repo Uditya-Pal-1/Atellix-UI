@@ -8,7 +8,7 @@ export async function requireAuth(req, res, next) {
 
   try {
     const { userId } = jwt.verify(token, secret)
-    const user = await User.findById(userId).select('name email avatarUrl role')
+    const user = await User.findById(userId).select('name email avatarUrl role savedProducts jobRole linkedinUrl githubUrl twitterUrl')
     if (!user) return res.status(401).json({ success: false, message: 'Your session has expired. Sign in again.' })
     req.user = user
     next()

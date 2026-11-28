@@ -378,3 +378,70 @@ export const componentProps: Partial<Record<ComponentId, { name: string; type: s
   ],
 }
 export const featuredIds: ComponentId[] = ['contact', 'data-table', 'navbar-layout', 'image-bento', 'beam-card', 'pricing']
+
+export type ComponentLevel = 'basic' | 'intermediate' | 'advanced'
+
+const ADVANCED_IDS = new Set([
+  'data-table', 'advanced-table', 'commands', 'wizard', 'otp', 'files', 'date-range',
+  'search-select', 'kanban', 'drag-drop', 'payment', 'keyboard', 'typing-test',
+  'flipping-board', 'split-flap', 'scratch-card', 'interactive-image', 'customizable-card',
+  'motion-shimmer-button', 'motion-glow-card', 'motion-tilt-card', 'motion-parallax-stack',
+  'motion-orbit-icons', 'motion-marquee', 'motion-beam-path', 'motion-confetti',
+])
+const INTERMEDIATE_IDS = new Set([
+  'tasks', 'timer', 'contact', 'slider', 'scroller', 'password', 'pagination', 'toasts',
+  'dialog', 'tabs', 'breadcrumbs', 'tooltip', 'segmented', 'switch', 'contrast', 'progress',
+  'inbox', 'pricing', 'carousel', 'accordion', 'navigation', 'markdown', 'signup',
+  'navbar-layout', 'footer-layout', 'bento-layout', 'hero-layout', 'dashboard-layout',
+  'split-hero', 'feature-grid', 'testimonial-layout', 'profile-layout', 'stats',
+  'app-card', 'dropzone', 'modern-carousel', 'glass-navbar', 'page-header',
+  'comprehensive-footer', 'responsive-grid', 'user-info', 'interactive-controls',
+  'image-bento', 'beam-card', 'motion-text-reveal', 'motion-spotlight', 'motion-magnetic-button',
+  'motion-text-reveal', 'motion-gradient-border', 'motion-blur-fade', 'motion-spring-badge',
+  'motion-ripple-button', 'motion-floating-dock', 'motion-skeleton', 'motion-counter',
+  'motion-typewriter', 'motion-tabs',
+])
+
+export function componentLevel(id: ComponentId): ComponentLevel {
+  if (ADVANCED_IDS.has(id)) return 'advanced'
+  if (INTERMEDIATE_IDS.has(id)) return 'intermediate'
+  return 'basic'
+}
+
+const TAG_MAP: Record<string, string[]> = {
+  theme: ['theme', 'dark-mode'], tasks: ['productivity'], palette: ['color', 'theme'],
+  timer: ['time', 'productivity'], counter: ['form', 'validation'], contact: ['form', 'contact'],
+  slider: ['input', 'design'], scroller: ['scroll', 'carousel'], wizard: ['form', 'onboarding'],
+  password: ['security', 'form'], otp: ['security', 'verification'], files: ['upload', 'form'],
+  'date-range': ['date', 'input'], 'search-select': ['select', 'search'], 'data-table': ['table', 'data'],
+  pagination: ['navigation', 'data'], toasts: ['feedback', 'notification'], dialog: ['modal', 'overlay'],
+  tabs: ['navigation'], commands: ['search', 'command-palette'], breadcrumbs: ['navigation'],
+  tooltip: ['feedback', 'hover'], segmented: ['input', 'toggle'], switch: ['input', 'toggle'],
+  contrast: ['accessibility', 'design'], progress: ['feedback', 'progress'], inbox: ['notification', 'productivity'],
+  pricing: ['commerce', 'pricing'], kanban: ['productivity', 'drag-drop'], carousel: ['media', 'carousel'],
+  accordion: ['disclosure'], navigation: ['navigation', 'drawer'], markdown: ['editor', 'preview'],
+  kit: ['foundation', 'button'], signup: ['form', 'auth'], 'navbar-layout': ['navigation', 'layout'],
+  'footer-layout': ['layout', 'footer'], 'bento-layout': ['layout', 'grid'], 'hero-layout': ['landing', 'hero'],
+  'hamburger-menu': ['navigation', 'mobile'], 'split-hero': ['landing', 'hero'], 'dashboard-layout': ['layout', 'dashboard'],
+  'feature-grid': ['landing', 'features'], 'testimonial-layout': ['landing', 'social-proof'], 'profile-layout': ['layout', 'profile'],
+  stats: ['data', 'metrics'], 'app-card': ['card', 'app'], dropzone: ['upload'], 'advanced-table': ['table', 'data'],
+  'drag-drop': ['drag-drop', 'kanban'], 'modern-carousel': ['media', 'carousel'], 'glass-navbar': ['navigation', 'glass'],
+  'page-header': ['layout', 'header'], 'comprehensive-footer': ['layout', 'footer'], 'responsive-grid': ['layout', 'grid'],
+  'user-info': ['profile', 'card'], 'interactive-controls': ['form', 'controls'], 'image-bento': ['layout', 'gallery'],
+  'beam-card': ['card', 'effect'], keyboard: ['interactive', 'keyboard'], 'analog-clock': ['time', 'display'],
+  'typing-test': ['game', 'interactive'], 'interactive-image': ['media', 'effect'], 'cta-banner': ['landing', 'cta'],
+  'feature-columns': ['landing', 'features'], 'split-flap': ['display', 'animation'], 'flipping-board': ['display', 'animation'],
+  loader: ['feedback', 'loading'], 'scratch-card': ['gamification', 'canvas'], rating: ['feedback', 'rating'],
+  badges: ['foundation', 'badge'], 'navbar-variants': ['navigation'], 'customizable-card': ['card', 'customizer'],
+  payment: ['commerce', 'payment'], 'qr-code': ['display', 'code'], timeline: ['layout', 'timeline'],
+  tags: ['input', 'tags'],
+}
+for (const id of ['motion-shimmer-button','motion-glow-card','motion-text-reveal','motion-spotlight','motion-magnetic-button','motion-tilt-card','motion-parallax-stack','motion-gradient-border','motion-orbit-icons','motion-marquee','motion-blur-fade','motion-spring-badge','motion-ripple-button','motion-floating-dock','motion-beam-path','motion-skeleton','motion-counter','motion-typewriter','motion-tabs','motion-confetti']) {
+  TAG_MAP[id] = ['animation', 'motion', 'effect']
+}
+
+export function componentTags(id: ComponentId): string[] {
+  const c = components.find((x) => x.id === id)
+  const tags = TAG_MAP[id] || []
+  return [...new Set([...(c ? [c.category.toLowerCase()] : []), ...tags])]
+}

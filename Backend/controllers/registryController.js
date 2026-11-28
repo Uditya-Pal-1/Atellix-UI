@@ -112,6 +112,25 @@ const COMPONENT_REGISTRY = {
   },
 }
 
+// Merge curated registry with auto-generated entries from the site catalog
+try {
+  const generated = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../registry.generated.json'), 'utf-8'))
+  for (const entry of generated) {
+    if (!COMPONENT_REGISTRY[entry.name]) {
+      COMPONENT_REGISTRY[entry.name] = {
+        name: entry.name,
+        tier: entry.tier,
+        title: entry.title,
+        category: entry.category,
+        dependencies: entry.dependencies,
+        tokens: entry.tokens,
+        description: entry.description,
+        previewFile: entry.previewFile,
+      }
+    }
+  }
+} catch { /* generated registry optional */ }
+
 export function listComponents(req, res) {
   const items = Object.values(COMPONENT_REGISTRY)
   res.status(200).json({
@@ -158,3 +177,19 @@ export function getComponent(req, res) {
   })
 }
 
+
+import { Component } from '../models/Component.js'
+
+export async function trackComponent(req, res, next) {
+  try {
+    const name = String(req.params.name || '').replace(/\.json$/, '').slice(0, 80)
+    const type = req.body?.type === 'download' ? 'download' : 'view'
+    const field = type === 'download' ? 'downloads' : 'views'
+    const component = await Component.findOneAndUpdate(
+      { componentId: name },
+      { $inc: { [field]: 1 }, $setOnInsert: { name, category: 'General' } },
+      { upsert: true, new: true }
+    ).select('componentId views downloads')
+    return res.json({ success: true, component })
+  } catch (e) { return next(e) }
+}

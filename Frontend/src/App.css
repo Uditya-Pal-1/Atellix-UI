@@ -5347,23 +5347,13 @@ pre {
 
 
 
-.components-back-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  color: var(--muted);
-  font-size: 0.76rem;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
 
 
 
 
 
-.components-back-link:hover {
-  color: var(--accent);
-}
+
+
 
 
 

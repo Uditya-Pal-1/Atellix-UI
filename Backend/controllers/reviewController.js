@@ -5,7 +5,7 @@ export async function listReviews(req, res, next) {
   if (!getDbStatus().connected) return res.status(503).json({ success: false, message: 'Review service is offline until the API connects to MongoDB.' })
   try {
     const productId = typeof req.query.product === 'string' ? req.query.product.slice(0, 80) : 'atellixui'
-    const data = await Review.find({ productId }).populate('author', 'name avatarUrl').sort({ createdAt: -1 }).limit(40).lean()
+    const data = await Review.find({ productId, status: { $ne: 'rejected' } }).populate('author', 'name avatarUrl').sort({ createdAt: -1 }).limit(40).lean()
     return res.json({ success: true, data: data.map(({ author, rating, message, createdAt, _id }) => ({
       id: _id,
       name: author?.name ?? 'AtellixUI member',

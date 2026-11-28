@@ -5,7 +5,7 @@ import { Review } from '../models/Review.js'
 import { Inquiry } from '../models/Inquiry.js'
 import { getDbStatus } from '../utils/db.js'
 
-const publicUser = (user) => ({ id: user._id, name: user.name, email: user.email, avatarUrl: user.avatarUrl, role: user.role ?? 'user' })
+const publicUser = (user) => ({ id: user._id, name: user.name, email: user.email, avatarUrl: user.avatarUrl, role: user.role ?? 'user', savedProducts: user.savedProducts ?? [], createdAt: user.createdAt, jobRole: user.jobRole ?? '', linkedinUrl: user.linkedinUrl ?? '', githubUrl: user.githubUrl ?? '', twitterUrl: user.twitterUrl ?? '' })
 const cookieOptions = () => ({
   httpOnly: true,
   sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
@@ -120,4 +120,20 @@ export async function adminSetRole(req, res, next) {
     if (!user) return res.status(404).json({ success: false, message: 'User not found.' })
     return res.json({ success: true, user })
   } catch (error) { return next(error) }
+}
+
+export async function updateProfile(req, res, next) {
+  try {
+    const { name, avatarUrl, savedProducts, jobRole, linkedinUrl, githubUrl, twitterUrl } = req.body || {}
+    const user = await User.findByIdAndUpdate(req.user._id, {
+      ...(name ? { name: String(name).trim().slice(0, 80) } : {}),
+      ...(avatarUrl !== undefined ? { avatarUrl: String(avatarUrl).slice(0, 500) } : {}),
+      ...(Array.isArray(savedProducts) ? { savedProducts: savedProducts.filter((x) => typeof x === 'string').slice(0, 20) } : {}),
+      ...(jobRole !== undefined ? { jobRole: String(jobRole).trim().slice(0, 80) } : {}),
+      ...(linkedinUrl !== undefined ? { linkedinUrl: String(linkedinUrl).trim().slice(0, 300) } : {}),
+      ...(githubUrl !== undefined ? { githubUrl: String(githubUrl).trim().slice(0, 300) } : {}),
+      ...(twitterUrl !== undefined ? { twitterUrl: String(twitterUrl).trim().slice(0, 300) } : {}),
+    }, { new: true }).select('name email avatarUrl role savedProducts jobRole linkedinUrl githubUrl twitterUrl')
+    return res.json({ success: true, user })
+  } catch (e) { return next(e) }
 }

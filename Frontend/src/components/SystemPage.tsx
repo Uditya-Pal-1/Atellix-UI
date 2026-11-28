@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Accessibility, ArrowUpRight, Check, Copy, Moon, Palette, Ruler, Sun, Type } from 'lucide-react'
 import { getContrastRatio } from '../utils/color'
+import BackHomeLink from './BackHomeLink'
 
 interface SystemPageProps {
   theme: 'dark' | 'light'
@@ -82,10 +83,7 @@ export default function SystemPage({
   return (
     <section className="section-block system-page">
       <div className="wrap">
-        <a className="components-back-link" href="/" onClick={(event) => {
-          event.preventDefault()
-          onNavigateHome()
-        }}>← Back to AtellixUI</a>
+        <BackHomeLink onClick={(event) => { event.preventDefault(); onNavigateHome() }} />
 
         <header className="system-hero">
           <span className="eyebrow">THE ATELLIX FOUNDATION</span>

@@ -10,6 +10,8 @@ import contactRoutes from './routes/contactRoutes.js'
 import registryRoutes from './routes/registryRoutes.js'
 import accountRoutes from './routes/accountRoutes.js'
 import reviewRoutes from './routes/reviewRoutes.js'
+import adminRoutes from './routes/adminRoutes.js'
+import orderRoutes from './routes/orderRoutes.js'
 import { getComponent } from './controllers/registryController.js'
 
 // Load environment variables
@@ -73,6 +75,8 @@ app.use('/api/contact', contactRoutes)
 app.use('/api/registry', registryRoutes)
 app.use('/api/account', accountRoutes)
 app.use('/api/reviews', reviewRoutes)
+app.use('/api/admin', adminRoutes)
+app.use('/api/orders', orderRoutes)
 
 // 404 & Global Error Handlers
 app.use(notFoundHandler)

@@ -134,6 +134,9 @@ export const Footer: FC<FooterProps> = ({ theme = 'dark', onNavigate }) => {
             <a href="/about" onClick={(event) => handleClick(event, '/about')}>About AtellixUI <ArrowUpRight size={12} aria-hidden="true" /></a>
             <a href="/contact" onClick={(event) => handleClick(event, '/contact')}>Contact <ArrowUpRight size={12} aria-hidden="true" /></a>
             <a href="/login" onClick={(event) => handleClick(event, '/login')}>Sign in / Register <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/privacy" onClick={(event) => handleClick(event, '/privacy')}>Privacy Policy <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/terms" onClick={(event) => handleClick(event, '/terms')}>Terms of Service <ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/refund" onClick={(event) => handleClick(event, '/refund')}>Refund Policy <ArrowUpRight size={12} aria-hidden="true" /></a>
           </nav>
           <nav aria-label="Connect with AtellixUI">
             <h2>Connect</h2>
@@ -155,6 +158,11 @@ export const Footer: FC<FooterProps> = ({ theme = 'dark', onNavigate }) => {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} AtellixUI <i /> Architected by Uditya Pal</span>
+          <nav aria-label="Legal">
+            <a href="/privacy" onClick={(event) => handleClick(event, '/privacy')}>Privacy</a>
+            <a href="/terms" onClick={(event) => handleClick(event, '/terms')}>Terms</a>
+            <a href="/refund" onClick={(event) => handleClick(event, '/refund')}>Refunds</a>
+          </nav>
           <a className="footer-back-top" href="#top">
             Back to top <ArrowDown size={13} aria-hidden="true" />
           </a>

@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen, Copy, Layers, Palette, Sparkles } from 'lucide-react'
 import { components, previewFiles, componentProps } from '../data/componentCatalog'
+import BackHomeLink from './BackHomeLink'
 
 interface DocsPageProps {
   onNavigate: (path: string) => void
@@ -7,6 +8,15 @@ interface DocsPageProps {
 }
 
 const categories = [...new Set(components.map((item) => item.category))]
+
+const DOC_SECTIONS = [
+  { id: 'getting-started', label: 'Getting started' },
+  { id: 'usage', label: 'Using a component' },
+  { id: 'theming', label: 'Theming' },
+  { id: 'categories', label: 'Categories' },
+  { id: 'reference', label: 'Component reference' },
+  { id: 'accessibility', label: 'Accessibility' },
+]
 
 const steps = [
   {
@@ -52,7 +62,7 @@ export default function DocsPage({ onNavigate, onOpenComponent }: DocsPageProps)
   return (
     <section className="section-block docs-page">
       <div className="wrap">
-        <a className="components-back-link" href="/" onClick={(event) => { event.preventDefault(); onNavigate('/') }}>← Back to AtellixUI</a>
+        <BackHomeLink onClick={(event) => { event.preventDefault(); onNavigate('/') }} />
         <span className="eyebrow"><BookOpen size={13} aria-hidden="true" /> DOCUMENTATION</span>
         <h1>How to use AtellixUI in your project.</h1>
         <p className="lead">
@@ -61,11 +71,9 @@ export default function DocsPage({ onNavigate, onOpenComponent }: DocsPageProps)
 
         <div className="docs-layout">
           <nav className="docs-toc" aria-label="Documentation sections">
-            <a href="#getting-started" onClick={(e) => { e.preventDefault(); document.getElementById('getting-started')?.scrollIntoView({ behavior: 'smooth' }) }}>Getting started</a>
-            <a href="#usage" onClick={(e) => { e.preventDefault(); document.getElementById('usage')?.scrollIntoView({ behavior: 'smooth' }) }}>Usage</a>
-            <a href="#theming" onClick={(e) => { e.preventDefault(); document.getElementById('theming')?.scrollIntoView({ behavior: 'smooth' }) }}>Theming</a>
-            <a href="#categories" onClick={(e) => { e.preventDefault(); document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' }) }}>Categories</a>
-            <a href="#accessibility" onClick={(e) => { e.preventDefault(); document.getElementById('accessibility')?.scrollIntoView({ behavior: 'smooth' }) }}>Accessibility</a>
+            {DOC_SECTIONS.map((s) => (
+              <a key={s.id} href={`#${s.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }) }}>{s.label}</a>
+            ))}
           </nav>
 
           <div className="docs-content">
@@ -199,6 +207,13 @@ export default function DocsPage({ onNavigate, onOpenComponent }: DocsPageProps)
               </div>
             </section>
           </div>
+
+          <nav className="docs-toc docs-toc-right" aria-label="On this page">
+            <span className="docs-toc-label">ON THIS PAGE</span>
+            {DOC_SECTIONS.map((s) => (
+              <a key={s.id} href={`#${s.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }) }}>{s.label}</a>
+            ))}
+          </nav>
         </div>
       </div>
     </section>
