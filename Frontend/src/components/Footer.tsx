@@ -8,7 +8,7 @@ interface FooterProps {
   onNavigate?: (path: string) => void
 }
 
-const installCommand = 'npm run dev'
+const installCommand = 'npm i atellix-ui'
 const api = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
 interface FooterUser {

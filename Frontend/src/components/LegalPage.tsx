@@ -79,26 +79,27 @@ const TERMS: { title: string; intro: string; sections: Section[] } = {
 
 const REFUND: { title: string; intro: string; sections: Section[] } = {
   title: 'Refund Policy',
-  intro: 'We want you to be confident in every purchase. This policy explains when and how refunds work for AtellixUI licenses.',
+  intro: 'All sales of AtellixUI licenses are final. Because our products are digital goods delivered instantly, all purchases are strictly non-refundable.',
   sections: [
-    { heading: 'Eligibility', body: [
-      'Digital licenses are refundable within 14 days of purchase if the product does not work as described and we cannot resolve the issue — for example, a license key that fails to activate or components that do not match the documented functionality.',
-      'Because licenses are digital goods delivered instantly, refunds are not available simply for change of mind after the license key has been used or downloaded.',
+    { heading: 'No refunds — all sales final', body: [
+      'By completing a purchase you acknowledge that AtellixUI licenses are digital products delivered immediately upon payment verification. Once a license key has been issued to your account, the transaction is final.',
+      'We do not offer refunds, credits, or exchanges for any reason, including but not limited to: change of mind, unused licenses, dissatisfaction with features, inability to integrate the components into your project, or purchase made in error.',
+      'This policy applies to all license tiers (Pro, Team, and any future plans) and all purchase channels.',
     ] },
-    { heading: 'Non-refundable cases', body: [
-      'License keys that have been shared publicly or resold in violation of the Terms of Service.',
-      'Purchases made more than 14 days ago.',
-      'Accounts terminated for abuse of the acceptable-use policy.',
+    { heading: 'Before you buy', body: [
+      'We strongly recommend reviewing the free component previews, documentation, and live playground before purchasing. Every component is demonstrated interactively on the site so you can verify it meets your needs prior to purchase.',
+      'If you have questions about whether a license fits your project, contact us through the contact page before buying — we are happy to advise.',
     ] },
-    { heading: 'How to request a refund', body: [
-      'Email us through the contact page from the email address on your account, include your order ID (found in your account → Order history) and a short description of the issue.',
-      'We respond to refund requests within 3–5 business days. Approved refunds are issued to the original payment method and typically appear within 5–10 business days depending on your bank or card issuer.',
+    { heading: 'Exceptions', body: [
+      'The only circumstance in which we may consider a remedy is a verifiable technical failure on our side — for example, a license key that was issued but cannot be validated due to a server error on our end. In that case we will repair or reissue the license at no cost rather than refund.',
+      'Suspected fraud, chargeback abuse, or violation of the Terms of Service voids any remedy consideration and may result in license revocation and account termination.',
     ] },
     { heading: 'Chargebacks', body: [
-      'Please contact us before initiating a chargeback — most issues can be resolved faster directly. Chargebacks filed without contacting us may result in license revocation.',
+      'Initiating a chargeback or payment dispute without first contacting us is a violation of these Terms. Chargebacks filed in bad faith may result in immediate license revocation, account suspension, and pursuit of the disputed amount plus fees.',
+      'If you believe you were charged incorrectly, contact us first — billing errors are corrected promptly.',
     ] },
     { heading: 'Subscription & plan changes', body: [
-      'If we introduce recurring plans in future, cancellations take effect at the end of the billing period and partial-period refunds will be prorated. Current licenses are one-time purchases.',
+      'If we introduce recurring subscription plans in future, cancellation will stop future billing but will not refund the current billing period unless required by applicable law.',
     ] },
     { heading: 'Changes to this policy', body: [
       'We may update this policy; the version on this page with the latest date always applies. Changes are not retroactive to completed purchases.',

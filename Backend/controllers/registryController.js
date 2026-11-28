@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { Order } from '../models/Order.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -140,7 +141,7 @@ export function listComponents(req, res) {
   })
 }
 
-export function getComponent(req, res) {
+export async function getComponent(req, res, next) {
   const id = req.params.name?.toLowerCase().replace(/\.json$/, '')
   const item = COMPONENT_REGISTRY[id]
 
@@ -149,6 +150,23 @@ export function getComponent(req, res) {
       success: false,
       message: `Component "${id}" not found in AtellixUI registry.`,
     })
+  }
+
+  // Premium components require a verified license key
+  if ((item.tier ?? 1) >= 2) {
+    const key = String(req.query.key || req.body?.key || req.headers['x-license-key'] || '').trim().toUpperCase()
+    if (!key) {
+      return res.status(402).json({
+        success: false,
+        premium: true,
+        message: `"${item.title || id}" is a premium component. Purchase a license or pass ?key=ATX-...`,
+      })
+    }
+    const order = await Order.findOne({ 'items.licenseKey': key, paymentStatus: 'verified' }).select('items.licenseKey items.tier').lean()
+    const licensed = order?.items?.some((i) => i.licenseKey === key && (i.tier === 'team' || i.tier === 'pro'))
+    if (!licensed) {
+      return res.status(403).json({ success: false, message: 'License key is invalid or inactive.' })
+    }
   }
 
   // Attempt to read preview file source

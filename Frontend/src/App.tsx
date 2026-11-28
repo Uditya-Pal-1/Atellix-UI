@@ -728,8 +728,8 @@ function App() {
               </div>
 
               <div className="cmd hero-command" role="group" aria-label="Development command">
-                <span className="mono"><b>$</b> npm run dev</span>
-                <button type="button" onClick={() => handleCopy('npm run dev')} aria-live="polite">
+                <span className="mono"><b>$</b> npm i atellix-ui</span>
+                <button type="button" onClick={() => handleCopy('npm i atellix-ui')} aria-live="polite">
                   {copied ? 'Copied' : copyFailed ? 'Copy failed' : 'Copy'}
                 </button>
               </div>

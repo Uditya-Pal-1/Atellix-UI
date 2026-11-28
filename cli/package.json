@@ -4,8 +4,12 @@
   "description": "AtellixUI component CLI — copy-paste React components into your project",
   "type": "module",
   "bin": {
-    "atellix": "./index.js"
+    "atellix": "index.js"
   },
-  "files": ["index.js"],
-  "engines": { "node": ">=18" }
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
 }

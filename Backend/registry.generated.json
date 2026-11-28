@@ -7,7 +7,7 @@
     "summary": "Switch between dark and light appearances.",
     "description": "Switch between dark and light appearances.",
     "previewFile": "ThemeSwitchPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -27,7 +27,7 @@
     "summary": "Add tasks and mark work complete.",
     "description": "Add tasks and mark work complete.",
     "previewFile": "TaskListPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -47,7 +47,7 @@
     "summary": "Adjust orange accents and preview surfaces.",
     "description": "Adjust orange accents and preview surfaces.",
     "previewFile": "AccentControlsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -67,7 +67,7 @@
     "summary": "Start, pause, and reset a focus timer.",
     "description": "Start, pause, and reset a focus timer.",
     "previewFile": "CountdownTimerPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -87,7 +87,7 @@
     "summary": "Write within a character limit.",
     "description": "Write within a character limit.",
     "previewFile": "CharacterCounterPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -107,7 +107,7 @@
     "summary": "A validated project inquiry form with clear field states.",
     "description": "A validated project inquiry form with clear field states.",
     "previewFile": "ContactFormPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -127,7 +127,7 @@
     "summary": "Tune radius and spacing with accessible range controls.",
     "description": "Tune radius and spacing with accessible range controls.",
     "previewFile": "DesignSliderPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -147,7 +147,7 @@
     "summary": "Browse snap-aligned cards with touch and button controls.",
     "description": "Browse snap-aligned cards with touch and button controls.",
     "previewFile": "ContentScrollerPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -167,7 +167,7 @@
     "summary": "Guide users through validated account and project steps.",
     "description": "Guide users through validated account and project steps.",
     "previewFile": "WizardFormPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -187,7 +187,7 @@
     "summary": "Give immediate password-composition feedback.",
     "description": "Give immediate password-composition feedback.",
     "previewFile": "PasswordStrengthPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -207,7 +207,7 @@
     "summary": "Accept an accessible six-digit one-time code.",
     "description": "Accept an accessible six-digit one-time code.",
     "previewFile": "OtpInputPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -227,7 +227,7 @@
     "summary": "Drag in files, validate sizes, and remove attachments.",
     "description": "Drag in files, validate sizes, and remove attachments.",
     "previewFile": "FileDropzonePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -247,7 +247,7 @@
     "summary": "Choose a valid date range and calculate its duration.",
     "description": "Choose a valid date range and calculate its duration.",
     "previewFile": "DateRangePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -267,7 +267,7 @@
     "summary": "Filter and choose an option from a compact combobox.",
     "description": "Filter and choose an option from a compact combobox.",
     "previewFile": "SearchSelectPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -287,7 +287,7 @@
     "summary": "Search and sort accessible component data.",
     "description": "Search and sort accessible component data.",
     "previewFile": "DataTablePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -307,7 +307,7 @@
     "summary": "Navigate a paginated list with current-page semantics.",
     "description": "Navigate a paginated list with current-page semantics.",
     "previewFile": "PaginationPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -327,7 +327,7 @@
     "summary": "Announce, auto-dismiss, and manually close toasts.",
     "description": "Announce, auto-dismiss, and manually close toasts.",
     "previewFile": "ToastCenterPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -347,7 +347,7 @@
     "summary": "Confirm an action with Escape and backdrop dismissal.",
     "description": "Confirm an action with Escape and backdrop dismissal.",
     "previewFile": "ConfirmDialogPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -367,7 +367,7 @@
     "summary": "Switch panels with tab semantics and arrow-key support.",
     "description": "Switch panels with tab semantics and arrow-key support.",
     "previewFile": "AccessibleTabsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -387,7 +387,7 @@
     "summary": "Search commands with a Ctrl/⌘ K shortcut.",
     "description": "Search commands with a Ctrl/⌘ K shortcut.",
     "previewFile": "CommandPalettePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -407,7 +407,7 @@
     "summary": "Show hierarchy and navigate to an ancestor.",
     "description": "Show hierarchy and navigate to an ancestor.",
     "previewFile": "BreadcrumbsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -427,7 +427,7 @@
     "summary": "Reveal help text on pointer hover and keyboard focus.",
     "description": "Reveal help text on pointer hover and keyboard focus.",
     "previewFile": "TooltipPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -447,7 +447,7 @@
     "summary": "Choose a single chart interval from grouped options.",
     "description": "Choose a single chart interval from grouped options.",
     "previewFile": "SegmentedControlPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -467,7 +467,7 @@
     "summary": "Toggle a setting with native switch semantics.",
     "description": "Toggle a setting with native switch semantics.",
     "previewFile": "SwitchControlPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -487,7 +487,7 @@
     "summary": "Check text colors against WCAG contrast thresholds.",
     "description": "Check text colors against WCAG contrast thresholds.",
     "previewFile": "ContrastCheckerPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -507,7 +507,7 @@
     "summary": "Show and update progress through project stages.",
     "description": "Show and update progress through project stages.",
     "previewFile": "ProgressStepperPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -527,7 +527,7 @@
     "summary": "Track unread items and mark notifications read.",
     "description": "Track unread items and mark notifications read.",
     "previewFile": "NotificationInboxPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -547,7 +547,7 @@
     "summary": "Compare monthly and annual pricing instantly.",
     "description": "Compare monthly and annual pricing instantly.",
     "previewFile": "PricingTogglePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -567,7 +567,7 @@
     "summary": "Move a task through a three-stage workflow.",
     "description": "Move a task through a three-stage workflow.",
     "previewFile": "KanbanBoardPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -587,7 +587,7 @@
     "summary": "Browse three abstract visual panels.",
     "description": "Browse three abstract visual panels.",
     "previewFile": "ImageCarouselPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -607,7 +607,7 @@
     "summary": "Expand and collapse supporting content.",
     "description": "Expand and collapse supporting content.",
     "previewFile": "AccordionPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -627,7 +627,7 @@
     "summary": "Open a compact navigation drawer.",
     "description": "Open a compact navigation drawer.",
     "previewFile": "SlidingNavigationPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -647,7 +647,7 @@
     "summary": "Edit text and preview basic Markdown.",
     "description": "Edit text and preview basic Markdown.",
     "previewFile": "MarkdownPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -667,7 +667,7 @@
     "summary": "Compare the library’s button and surface styles.",
     "description": "Compare the library’s button and surface styles.",
     "previewFile": "CoreUIKitPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -687,7 +687,7 @@
     "summary": "A compact email form with native validation.",
     "description": "A compact email form with native validation.",
     "previewFile": "SignupFormPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -707,7 +707,7 @@
     "summary": "A responsive site header with a clear primary action.",
     "description": "A responsive site header with a clear primary action.",
     "previewFile": "NavBarLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -727,7 +727,7 @@
     "summary": "A structured footer with grouped links and contact action.",
     "description": "A structured footer with grouped links and contact action.",
     "previewFile": "FooterLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -747,7 +747,7 @@
     "summary": "An asymmetric grid for product features and highlights.",
     "description": "An asymmetric grid for product features and highlights.",
     "previewFile": "BentoLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -767,7 +767,7 @@
     "summary": "A focused landing hero with a clear call to action.",
     "description": "A focused landing hero with a clear call to action.",
     "previewFile": "HeroLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -787,7 +787,7 @@
     "summary": "An accessible compact menu with open and close states.",
     "description": "An accessible compact menu with open and close states.",
     "previewFile": "HamburgerMenuPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -807,7 +807,7 @@
     "summary": "Pair a concise story with an expressive visual panel.",
     "description": "Pair a concise story with an expressive visual panel.",
     "previewFile": "SplitHeroPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -827,7 +827,7 @@
     "summary": "Arrange workspace navigation, metrics, and activity.",
     "description": "Arrange workspace navigation, metrics, and activity.",
     "previewFile": "DashboardLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -847,7 +847,7 @@
     "summary": "Present product principles in a responsive card grid.",
     "description": "Present product principles in a responsive card grid.",
     "previewFile": "FeatureGridPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -867,7 +867,7 @@
     "summary": "Browse attributed quotes with previous and next controls.",
     "description": "Browse attributed quotes with previous and next controls.",
     "previewFile": "TestimonialLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -887,7 +887,7 @@
     "summary": "Show a creator profile with a follow interaction.",
     "description": "Show a creator profile with a follow interaction.",
     "previewFile": "ProfileCardLayoutPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -907,7 +907,7 @@
     "summary": "DaisyUI-inspired metrics grid with trend badges and time range filters.",
     "description": "DaisyUI-inspired metrics grid with trend badges and time range filters.",
     "previewFile": "StatsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -927,7 +927,7 @@
     "summary": "SaaS project card with avatars, progress bar, and action triggers.",
     "description": "SaaS project card with avatars, progress bar, and action triggers.",
     "previewFile": "AppCardPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -947,7 +947,7 @@
     "summary": "Multi-file drag-and-drop zone with type preview, progress, and remove buttons.",
     "description": "Multi-file drag-and-drop zone with type preview, progress, and remove buttons.",
     "previewFile": "AdvancedDropzonePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1007,7 +1007,7 @@
     "summary": "Animated card slider with dot indicators, arrow navigation, and autoplay.",
     "description": "Animated card slider with dot indicators, arrow navigation, and autoplay.",
     "previewFile": "ModernCarouselPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1027,7 +1027,7 @@
     "summary": "Glassmorphic responsive navbar with dropdown menus and mobile drawer.",
     "description": "Glassmorphic responsive navbar with dropdown menus and mobile drawer.",
     "previewFile": "GlassNavbarPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1047,7 +1047,7 @@
     "summary": "SaaS page header with breadcrumbs, action bar, and status pill.",
     "description": "SaaS page header with breadcrumbs, action bar, and status pill.",
     "previewFile": "PageHeaderPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1067,7 +1067,7 @@
     "summary": "Comprehensive footer with newsletter signup, link groups, and social icons.",
     "description": "Comprehensive footer with newsletter signup, link groups, and social icons.",
     "previewFile": "ComprehensiveFooterPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1087,7 +1087,7 @@
     "summary": "Asymmetric feature grid with metrics and interactive glow states.",
     "description": "Asymmetric feature grid with metrics and interactive glow states.",
     "previewFile": "ResponsiveMetricGridPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1107,7 +1107,7 @@
     "summary": "Profile avatar with live online status, follower metrics, and social pills.",
     "description": "Profile avatar with live online status, follower metrics, and social pills.",
     "previewFile": "UserInfoCardPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1127,7 +1127,7 @@
     "summary": "Stepped range slider, icon toggle switch, and button loading states.",
     "description": "Stepped range slider, icon toggle switch, and button loading states.",
     "previewFile": "InteractiveControlsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1147,7 +1147,7 @@
     "summary": "A photo-led asymmetric grid with responsive crops and hover details.",
     "description": "A photo-led asymmetric grid with responsive crops and hover details.",
     "previewFile": "ImageBentoPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1487,7 +1487,7 @@
     "summary": "Show loading structure with a low contrast pulse.",
     "description": "Show loading structure with a low contrast pulse.",
     "previewFile": "MotionShowcasePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1507,7 +1507,7 @@
     "summary": "Animate a number change when the user increments it.",
     "description": "Animate a number change when the user increments it.",
     "previewFile": "MotionShowcasePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1527,7 +1527,7 @@
     "summary": "Reveal a short line with a character-width mask.",
     "description": "Reveal a short line with a character-width mask.",
     "previewFile": "MotionShowcasePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1547,7 +1547,7 @@
     "summary": "Switch the selected state in a compact segmented group.",
     "description": "Switch the selected state in a compact segmented group.",
     "previewFile": "MotionShowcasePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1587,7 +1587,7 @@
     "summary": "A compact payment form with card fields and a pay action.",
     "description": "A compact payment form with card fields and a pay action.",
     "previewFile": "PaymentPagePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1607,7 +1607,7 @@
     "summary": "A scannable QR preview with a copy-link action.",
     "description": "A scannable QR preview with a copy-link action.",
     "previewFile": "QrCodePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1627,7 +1627,7 @@
     "summary": "Step through project milestones with state markers.",
     "description": "Step through project milestones with state markers.",
     "previewFile": "TimelinePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1647,7 +1647,7 @@
     "summary": "Add and remove topic chips with keyboard support.",
     "description": "Add and remove topic chips with keyboard support.",
     "previewFile": "TagInputPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1687,7 +1687,7 @@
     "summary": "A live SVG clock with smooth sweeping hands.",
     "description": "A live SVG clock with smooth sweeping hands.",
     "previewFile": "AnalogClockPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1747,7 +1747,7 @@
     "summary": "A dark gradient call-to-action band with dual actions.",
     "description": "A dark gradient call-to-action band with dual actions.",
     "previewFile": "CtaBannerPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1767,7 +1767,7 @@
     "summary": "A responsive div grid of icon feature cards.",
     "description": "A responsive div grid of icon feature cards.",
     "previewFile": "FeatureColumnsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1827,7 +1827,7 @@
     "summary": "Spinner ring, bouncing dots, and equalizer bars.",
     "description": "Spinner ring, bouncing dots, and equalizer bars.",
     "previewFile": "LoaderPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1867,7 +1867,7 @@
     "summary": "Interactive 5-star rating with hover states.",
     "description": "Interactive 5-star rating with hover states.",
     "previewFile": "RatingPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1887,7 +1887,7 @@
     "summary": "Accent, solid, outline, status, and count badges.",
     "description": "Accent, solid, outline, status, and count badges.",
     "previewFile": "BadgePreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"
@@ -1907,7 +1907,7 @@
     "summary": "Glass, solid, underline, and pill navigation bars.",
     "description": "Glass, solid, underline, and pill navigation bars.",
     "previewFile": "NavbarVariantsPreview.tsx",
-    "tier": 2,
+    "tier": 1,
     "dependencies": [
       "react",
       "clsx"

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://atellixui.dev/schema/components.json",
+  "style": "default",
+  "tailwind": {
+    "css": "src/index.css"
+  },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils"
+  },
+  "registry": "http://localhost:5000/r"
+}

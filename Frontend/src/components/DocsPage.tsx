@@ -38,7 +38,7 @@ const steps = [
 ]
 
 const snippets = {
-  install: 'npm run dev',
+  install: 'npm i atellix-ui',
   usage: `import TaskList from './components/ui/TaskListPreview'
 
 export default function Page() {

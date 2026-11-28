@@ -84,13 +84,42 @@ export default function AccountPage() {
   const buy = async (productId: string) => {
     setBuying(productId); setMsg(null)
     try {
-      const r = await call('/api/orders', { method: 'POST', body: JSON.stringify({ productId }) })
-      setReceipt(r.order)
-      setMsg({ text: 'Purchase complete — license added to your account.', ok: true })
+      const r = await call('/api/orders/razorpay/create', { method: 'POST', body: JSON.stringify({ productId }) })
+      await openRazorpayCheckout(r)
       load()
     } catch (e) { setMsg({ text: e instanceof Error ? e.message : 'Purchase failed', ok: false }) }
     finally { setBuying(null) }
   }
+
+  const openRazorpayCheckout = (r: { razorpayOrderId: string; amount: number; currency: string; keyId: string; orderId: string }) => new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+    script.onload = () => {
+      const options = {
+        key: r.keyId,
+        amount: r.amount,
+        currency: r.currency,
+        name: 'AtellixUI',
+        description: 'License purchase',
+        order_id: r.razorpayOrderId,
+        prefill: { email: user?.email, name: user?.name },
+        theme: { color: '#ff8a3d' },
+        handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
+          try {
+            const v = await call('/api/orders/razorpay/verify', { method: 'POST', body: JSON.stringify(response) })
+            setReceipt(v.order)
+            setMsg({ text: 'Payment verified — license added to your collection.', ok: true })
+            resolve()
+          } catch (e) { reject(e) }
+        },
+        modal: { ondismiss: () => reject(new Error('Payment cancelled')) },
+      }
+      // @ts-expect-error Razorpay global
+      new window.Razorpay(options).open()
+    }
+    script.onerror = () => reject(new Error('Could not load payment gateway'))
+    document.body.appendChild(script)
+  })
 
   const toggleSave = async (productId: string) => {
     if (!user) return

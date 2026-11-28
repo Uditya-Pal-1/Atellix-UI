@@ -16,9 +16,11 @@ Commands:
   init              Create components.json in your project root
   list              List installable components from the registry
   add <name>        Install a component into ./src/components/ui/
+                  Premium components need --key ATX-... (or ATELLIX_LICENSE env)
 
 Environment:
   ATELLIX_API       Registry API base URL (default: http://localhost:5000)
+  ATELLIX_LICENSE   License key for premium components
 
 Examples:
   atellix init
@@ -66,12 +68,31 @@ if (cmd === 'list') {
 
 if (cmd === 'add' && name) {
   const slug = toSlug(name)
+  const keyFlag = process.argv.indexOf('--key')
+  const licenseKey = keyFlag > -1 ? process.argv[keyFlag + 1] : (process.env.ATELLIX_LICENSE || '')
   try {
     const data = await fetchJson(`/r/${slug}.json`)
     if (!data.success && !data.source && !data.fileContent) {
       console.error(data.message || `Component "${slug}" not found.`)
       process.exit(1)
     }
+
+    // Premium components require a verified license key
+    if ((data.tier ?? 1) >= 2) {
+      if (!licenseKey) {
+        console.error(`"${data.title || slug}" is a premium component.`)
+        console.error('Purchase a license at https://atellix-ui.vercel.app/account, then run:')
+        console.error(`  atellix add ${slug} --key ATX-XXXX-XXXX-XXXX-XXXX`)
+        process.exit(1)
+      }
+      const verify = await fetchJson(`/api/orders/verify?key=${encodeURIComponent(licenseKey)}`)
+      if (!verify.valid) {
+        console.error('License key is invalid or inactive. Check your key in My Account → My collection.')
+        process.exit(1)
+      }
+      console.log(`License verified — ${verify.product ?? 'AtellixUI Pro'} (${verify.tier ?? 'pro'})`)
+    }
+
     const source = data.source ?? data.fileContent ?? data.code
     if (!source) {
       console.error('Registry returned no source for this component.')

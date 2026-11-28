@@ -12,6 +12,7 @@ import accountRoutes from './routes/accountRoutes.js'
 import reviewRoutes from './routes/reviewRoutes.js'
 import adminRoutes from './routes/adminRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
+import { razorpayWebhook } from './controllers/razorpayController.js'
 import { getComponent } from './controllers/registryController.js'
 
 // Load environment variables
@@ -44,6 +45,7 @@ app.use(
 
 // Standard Middlewares
 app.use(securityHeaders)
+app.post('/api/webhooks/razorpay', express.raw({ type: '*/*' }), razorpayWebhook)
 app.use(express.json({ limit: '1mb' }))
 app.use(express.urlencoded({ extended: true, limit: '1mb' }))
 app.use(cookieParser())

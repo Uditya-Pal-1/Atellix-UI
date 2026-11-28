@@ -5,6 +5,8 @@ const orderSchema = new mongoose.Schema({
   items: [{ productId: String, name: String, price: Number, licenseKey: String, tier: String }],
   total: { type: Number, required: true },
   status: { type: String, enum: ['completed', 'refunded', 'pending'], default: 'completed' },
+  razorpayOrderId: { type: String, default: null },
+  razorpayPaymentId: { type: String, default: null },
   paymentStatus: { type: String, enum: ['pending', 'verified', 'failed'], default: 'pending' },
 }, { timestamps: true })
 
